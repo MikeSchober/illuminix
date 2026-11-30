@@ -11,7 +11,8 @@ body {
 }
 
 #ops-box,
-#inst-box {
+#inst-box,
+#form-content {
     /* border: 2px solid black; */
     background-color: whitesmoke;
     width: 700px;
@@ -74,26 +75,12 @@ body {
     top: 13px; */
 }
 
-/* .sb {
-    font-size: 7rem;
-    position: relative;
-    bottom: 11px;
-    left: 30px;
-} */
-
 .sb {
     font-size: 10rem;
     position: relative;
     /* bottom: 11px; */
     left: 12px;
 }
-
-/* .eb {
-    font-size: 7rem;
-    position: relative;
-    bottom: 11px;
-    right: 30px;
-} */
 
 .eb {
     font-size: 10rem;
@@ -102,7 +89,7 @@ body {
     right: 15px;
 }
 
-#modal {
+/* #modal {
     background-color: #000000bd;
     z-index: 1;
     position: absolute;
@@ -110,16 +97,24 @@ body {
     width: 100%;
     top: 0px;
     left: 0px;
-}
-
-#modal-content {
-    height: 400px;
-    width: 300px;
-    background-color: white;
+} */
+/* 
+#ans-div {
     position: relative;
     top: 100px;
-    margin: 20px auto;
-    display: flex;
+} */
+
+#not-psbl,
+#see-ans,
+#input-ans {
+    margin: 30px auto;
+    font-size: 1.3rem;
+    padding: 10px;
+    display: block;
+    width: 240px;
+}
+
+#form-content {
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -128,7 +123,7 @@ body {
 #inst-div {
     text-align: center;
     font-size: 1.2rem;
-    width: 225px;
+    width: 680px;
     position: relative;
     bottom: 30px;
 }
@@ -138,7 +133,7 @@ body {
     bottom: 15px;
 }
 
-#modal-content label {
+#form-content label {
     display: inline-block;
     margin: 20px;
     text-align: center;
@@ -146,24 +141,57 @@ body {
     font-size: 1.2rem;
 }
 
-#modal-content select {
+#form-content select {
     width: 60px;
     font-size: 1.3rem;
     text-align: center;
 }
 
-#modal-content button {
+/* #form-content button {
     margin: 20px;
     font-size: 1.3rem;
     padding: 10px;
+} */
+
+#form-div {
+    width: 600px;
+    margin: 10px auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
 }
 
+.form-sb {
+    font-size: 4rem;
+    position: relative;
+    z-index: 1;
+    left: -20px;
+    bottom: 7px;
+}
+
+.form-eb {
+    font-size: 4rem;
+    position: relative;
+    z-index: 1;
+    right: -19px;
+    bottom: 7px;
+}
+
+
+.form-entry {
+    width: 30px;
+    height: 30px;
+    font-size: 1.5rem;
+    text-align: center;
+}
 
 
 @media only screen and (max-width: 720px) {
 
     #ops-box,
-    #inst-box {
+    #inst-box,
+    #form-content {
         width: 300px;
         /* height: 500px; */
         height: 400px;
@@ -181,5 +209,21 @@ body {
         font-size: 1.3rem;
     }
 
+    #ans-div {
+        top: 15px;
+    }
+
+    #form-content {
+        width: 300px;
+        height: 400px;
+    }
+
+    #inst-div {
+        width: 225px;
+    }
+
+    #form-div {
+        width: 280px;
+    }
 
 }

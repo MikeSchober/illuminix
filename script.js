@@ -101,6 +101,7 @@ class Matrix {
     };
 
     //method to build and return dom element for display in browser
+    //adds color class to each entry as it builds the matrix, if defined
     //returns div element (dom obj)
     domPrint() {
 
@@ -196,6 +197,7 @@ const tessera = (function terraza() {
 
     const opsbox = document.getElementById('ops-box');
     const instbox = document.getElementById('inst-box');
+    const ansbox = document.getElementById('ans-div');
 
     let mOne = undefined;
     let mTwo = undefined;
@@ -218,37 +220,41 @@ const tessera = (function terraza() {
         sign.innerText = '+';
         sign.classList.add('sign');
 
-        // let sb1 = document.createElement('span');
-        // sb1.innerText = '[';
-        // sb1.classList.add('sb');
-        // let eb1 = document.createElement('span');
-        // eb1.innerText = ']';
-        // eb1.classList.add('eb');
-        // const eb2 = eb1.cloneNode(true);
-        // const sb2 = sb1.cloneNode(true);
+        // console.log(mOne.domPrint());
 
-        console.log(mOne.domPrint());
+        //not btns
+        const notPsbl = document.createElement('button');
+        notPsbl.innerText = "Operation not possible!";
+        notPsbl.id = "not-psbl";
+
+        const seeAns = document.createElement('button');
+        seeAns.innerText = "See answer";
+        seeAns.id = "see-ans";
+
+        const inputAns = document.createElement('button');
+        inputAns.innerText = "Input answer";
+        inputAns.id = "input-ans";
+        //end btns
 
         instbox.append(inst);
-
-        // opsbox.append(mOne.domPrint, sign, mTwo.domPrint);
-        // opsbox.append(sb1, mOne.domPrint(), eb1, sign, sb2, mTwo.domPrint(), eb2);
         opsbox.append(mOne.domPrint(), sign, mTwo.domPrint());
+        ansbox.append(inputAns, seeAns, notPsbl);
     };
 
     //function to allow user to build answer
-    //builds blank matrix form in the dom (builds it as modal)
+    //builds blank matrix form in the dom (builds it into ans-div below the problem display)
     function buildAns() {
 
-        const modal = document.createElement('div');
-        modal.id = "modal";
-        const modalContent = document.createElement('div');
-        modalContent.id = "modal-content";
+        //need to add logic to remove all ans-div content;
+
+        const formContent = document.createElement('div');
+        formContent.id = "form-content";
 
         const instDiv = document.createElement('div');
         instDiv.id = "inst-div";
         instDiv.innerText = "Select matrix size for answer or click button if operation is not possible."
 
+        //row/col selection ui
         const rowColDiv = document.createElement('div');
         rowColDiv.id = "row-col";
 
@@ -293,15 +299,35 @@ const tessera = (function terraza() {
         labelTwo.append(selectTwo);
 
         rowColDiv.append(labelOne, labelTwo);
+        //end row/col selection ui
 
+        //matrix form
+        const formDiv = document.createElement('div');
+        formDiv.id = 'form-div'
+        const sb = document.createElement('span');
+        sb.innerText = '[';
+        sb.classList.add('form-sb');
+        const eb = document.createElement('span');
+        eb.innerText = ']';
+        eb.classList.add('form-eb');
+
+        const matrixForm = document.createElement('form');
+        const formInput = document.createElement('input');
+        formInput.classList.add('form-entry');
+        formInput.type = 'number';
+        formInput.required;
+        matrixForm.append(formInput);
+        formDiv.append(sb, matrixForm, eb);
+        //end matrix form
+
+        //not psbl btn
         const notPsbl = document.createElement('button');
         notPsbl.innerText = "Operation not possible!";
         notPsbl.id = "not-psbl";
+        //end not psbl btn
 
-        modalContent.append(instDiv, rowColDiv, notPsbl);
-        modal.append(modalContent);
-
-        document.querySelector('body').append(modal);
+        formContent.append(instDiv, rowColDiv, formDiv, notPsbl);
+        ansbox.append(formContent);
 
     };
 
