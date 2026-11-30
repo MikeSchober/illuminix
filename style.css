@@ -13,14 +13,12 @@ body {
 #ops-box,
 #inst-box,
 #form-content {
-    /* border: 2px solid black; */
     background-color: whitesmoke;
     width: 700px;
     height: 300px;
     margin: 20px auto;
     position: relative;
     top: 100px;
-    /* box-shadow: inset 0px 0px 20px #41403f; */
     box-shadow: 10px 10px 5px rgba(0, 0, 0, 0.5);
     font-size: 1.5rem;
     display: flex;
@@ -48,11 +46,6 @@ body {
 }
 
 .matrix {
-    /* margin: 20px;
-    display: inline-block;
-    font-weight: 700; */
-
-    /* margin: 50px 20px 20px 20px; */
 
     display: inline-block;
     font-weight: 700;
@@ -98,15 +91,16 @@ body {
     top: 0px;
     left: 0px;
 } */
-/* 
+
 #ans-div {
     position: relative;
     top: 100px;
-} */
+}
 
 #not-psbl,
 #see-ans,
-#input-ans {
+#input-ans,
+#submitbtn {
     margin: 30px auto;
     font-size: 1.3rem;
     padding: 10px;
@@ -118,6 +112,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    top: 0px;
 }
 
 #inst-div {
@@ -146,12 +141,6 @@ body {
     font-size: 1.3rem;
     text-align: center;
 }
-
-/* #form-content button {
-    margin: 20px;
-    font-size: 1.3rem;
-    padding: 10px;
-} */
 
 #form-div {
     width: 600px;
@@ -193,7 +182,6 @@ body {
     #inst-box,
     #form-content {
         width: 300px;
-        /* height: 500px; */
         height: 400px;
         margin: 20px auto;
         position: relative;
@@ -216,6 +204,7 @@ body {
     #form-content {
         width: 300px;
         height: 400px;
+        top: 0px;
     }
 
     #inst-div {

@@ -191,23 +191,135 @@ class Matrix {
 
 
 
-const tessera = (function terraza() {
+const illuminix = (function terraza() {
 
+    ///////
     //global vars
 
     const opsbox = document.getElementById('ops-box');
     const instbox = document.getElementById('inst-box');
     const ansbox = document.getElementById('ans-div');
 
+    //vars holding matrix objs
     let mOne = undefined;
     let mTwo = undefined;
 
-    //end global vars
+    //var holding solution matrix obj
+    let solutionMatrix = undefined;
 
+    //var to hold specific problem type for seeAnsCallback
+    //needed bc cant add parameter when calling callback from eventlistener
+    let specificProblemType = undefined;
+
+    //need to add logic to define these (based on user input before starting...)
+    //var holding problem type (matrix, log, graphtrans, etc) (string)
+    // let problemType = undefined;
+    let generalProblemType = 'matrix';
+
+    //var holding problem-set type (test or not test... bool. false for review, true for test)
+    // let testSet = undefined;
+    let testSet = true;
+
+    //end global vars
+    ///////
+
+    ///////
     //functions scoped to the iife
 
+    ///////
+    //utility functions
+
+    //seeAnswer btn evtlistener callback function
+    function seeSolution() {
+
+        if (specificProblemType === 'matrixadd') {
+            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+        };
+
+        let sign = document.createElement('span');
+        sign.innerText = '=';
+        sign.classList.add('sign');
+
+        opsbox.append(sign, solutionMatrix.domPrint());
+
+    };
+
+    //input answer evtlistener callback function
+    function inputAnswer() {
+
+        if (generalProblemType === 'matrix') {
+            buildMatrixAns();
+        };
+
+    };
+
+    //function to clear the input dom element of all child elements (used for problem display, answer display, and ans-div)
+    //takes are arg the parent DOM element to be cleared
+    function clearDisplay(domEl) {
+
+        while (domEl.firstChild) {
+            domEl.removeChild(domEl.lastChild);
+        };
+
+    };
+
+    //function to generate buttons for the problem ui
+    //takes as args: bool for disp of "not psbl"btn, global var for type of problem set (boolean... true for test, false for review), global var for problem type (matrix, log, etc) (string)
+    function generateButtons(npBtn, testSet, problemType) {
+
+        //button generation
+        if (npBtn) {
+            const notPsbl = document.createElement('button');
+            notPsbl.innerText = "Operation not possible!";
+            notPsbl.id = "not-psbl";
+            ansbox.append(notPsbl);
+
+            //assign eventlistener
+        };
+
+        if (testSet) {
+            const inputAns = document.createElement('button');
+            inputAns.innerText = "Input answer";
+            inputAns.id = "input-ans";
+            ansbox.append(inputAns);
+
+            inputAns.addEventListener('click', inputAnswer);
+
+        } else {
+            const seeAns = document.createElement('button');
+            seeAns.innerText = "See answer";
+            seeAns.id = "see-ans";
+            ansbox.append(seeAns);
+
+            seeAns.addEventListener('click', seeSolution);
+        };
+
+    };
+
+    //function to build user-input answer into Matrix object and check it
+    function checkAns() {
+
+
+
+    };
+
+    //function to handle user solution submit
+
+    //function to handle skip problem/new problem/reset
+
+    //function to handle solution demonstrate logic
+
+    //end utility functions
+    ///////
+
+
+    ///////
+    //matrix-specific fucnctions
+
     //function to generate matrix addition problem and display it in dom
-    function generateAdd() {
+    function generateMatrixAdd() {
+
+        specificProblemType = 'matrixadd';
 
         mOne = new Matrix();
         mTwo = mOne.buildSameSize();
@@ -222,30 +334,21 @@ const tessera = (function terraza() {
 
         // console.log(mOne.domPrint());
 
-        //not btns
-        const notPsbl = document.createElement('button');
-        notPsbl.innerText = "Operation not possible!";
-        notPsbl.id = "not-psbl";
-
-        const seeAns = document.createElement('button');
-        seeAns.innerText = "See answer";
-        seeAns.id = "see-ans";
-
-        const inputAns = document.createElement('button');
-        inputAns.innerText = "Input answer";
-        inputAns.id = "input-ans";
-        //end btns
-
         instbox.append(inst);
         opsbox.append(mOne.domPrint(), sign, mTwo.domPrint());
-        ansbox.append(inputAns, seeAns, notPsbl);
+        generateButtons(true, testSet, generalProblemType);
     };
 
-    //function to allow user to build answer
-    //builds blank matrix form in the dom (builds it into ans-div below the problem display)
-    function buildAns() {
 
-        //need to add logic to remove all ans-div content;
+    //callback function to handle responsive matrix entry form
+
+
+    //function to allow user to build matrix answer
+    //builds blank matrix form in the dom (builds it into ans-div below the problem display)
+    function buildMatrixAns() {
+
+        //logic to remove all ans-div content
+        clearDisplay(ansbox);
 
         const formContent = document.createElement('div');
         formContent.id = "form-content";
@@ -320,34 +423,28 @@ const tessera = (function terraza() {
         formDiv.append(sb, matrixForm, eb);
         //end matrix form
 
-        //not psbl btn
-        const notPsbl = document.createElement('button');
-        notPsbl.innerText = "Operation not possible!";
-        notPsbl.id = "not-psbl";
-        //end not psbl btn
+        const submitButton = document.createElement('button');
+        submitButton.innerText = "submit";
+        submitButton.id = "submitbtn";
 
-        formContent.append(instDiv, rowColDiv, formDiv, notPsbl);
+        formContent.append(instDiv, rowColDiv, formDiv, submitButton);
         ansbox.append(formContent);
 
     };
 
-    //function to build user-input answer into Matrix object and check it
-    function checkAns() {
-
-
-
-    };
-
+    //end matrix-specific functions
+    ///////
 
     //end functions scoped to the iife
+    ///////
 
 
     ///////
     //public methods...
     return {
         //functions for use outside the iife
-        generateAdd,
-        buildAns
+        generateMatrixAdd,
+        buildMatrixAns
 
 
     };
