@@ -199,6 +199,7 @@ const illuminix = (function terraza() {
     const opsbox = document.getElementById('ops-box');
     const instbox = document.getElementById('inst-box');
     const ansbox = document.getElementById('ans-div');
+    const solutionbox = document.getElementById('solution-div');
 
     //vars holding matrix objs
     let mOne = undefined;
@@ -236,11 +237,15 @@ const illuminix = (function terraza() {
             solutionMatrix = Matrix.addMatrices(mOne, mTwo);
         };
 
-        let sign = document.createElement('span');
+        const solutionCard = document.createElement('div');
+        solutionCard.id = 'solution-card';
+
+        const sign = document.createElement('span');
         sign.innerText = '=';
         sign.classList.add('sign');
 
-        opsbox.append(sign, solutionMatrix.domPrint());
+        solutionCard.append(sign, solutionMatrix.domPrint());
+        solutionbox.append(solutionCard);
 
     };
 
@@ -340,7 +345,42 @@ const illuminix = (function terraza() {
     };
 
 
-    //callback function to handle responsive matrix entry form
+    //callback function for change events on the matrix form size seletcs
+    function ansSizeAdj(e) {
+
+        const mForm = document.getElementById('matrix-form');
+        const rowSelect = document.getElementById('answer-rows');
+        const colSelect = document.getElementById('answer-cols');
+
+        clearDisplay(mForm);
+
+        for (let i = 0; i < Number(rowSelect.value); i++) {
+
+            const formRowDiv = document.createElement('div');
+            formRowDiv.classList.add('form-row');
+
+            for (let c = 0; c < Number(colSelect.value); c++) {
+
+                const formInput = document.createElement('input');
+                formInput.classList.add('form-entry');
+                formInput.type = 'number';
+                formInput.required;
+                formRowDiv.append(formInput);
+
+            };
+
+            mForm.append(formRowDiv);
+
+        };
+
+        // if (e.target.id === 'answer-rows') {
+        //     colSelect.focus()
+        // } else {
+        //     mForm.querySelector('.form-row').firstChild.focus()
+        // };
+
+
+    };
 
 
     //function to allow user to build matrix answer
@@ -355,7 +395,7 @@ const illuminix = (function terraza() {
 
         const instDiv = document.createElement('div');
         instDiv.id = "inst-div";
-        instDiv.innerText = "Select matrix size for answer or click button if operation is not possible."
+        instDiv.innerText = "Select matrix size for answer."
 
         //row/col selection ui
         const rowColDiv = document.createElement('div');
@@ -415,6 +455,7 @@ const illuminix = (function terraza() {
         eb.classList.add('form-eb');
 
         const matrixForm = document.createElement('form');
+        matrixForm.id = 'matrix-form';
         const formInput = document.createElement('input');
         formInput.classList.add('form-entry');
         formInput.type = 'number';
@@ -429,6 +470,12 @@ const illuminix = (function terraza() {
 
         formContent.append(instDiv, rowColDiv, formDiv, submitButton);
         ansbox.append(formContent);
+
+        //matrix answer form resize logic
+        document.getElementById('answer-rows').addEventListener('change', ansSizeAdj);
+        document.getElementById('answer-cols').addEventListener('change', ansSizeAdj);
+
+        document.getElementById('answer-rows').focus();
 
     };
 

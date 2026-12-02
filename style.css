@@ -1,18 +1,33 @@
 @font-face {
-    font-family: "Nothing You Could Do", cursive;
+    font-family: "VT323", monospace;
     font-style: normal;
     font-weight: 400;
-    src: url(./Nothing_You_Could_Do/NothingYouCouldDo-Regular.ttf) format("truetype");
+    src: url(./VT323/VT323-Regular.ttf) format("truetype");
+}
+
+@font-face {
+    font-family: "Jockey One", sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    src: url(./Jockey_One/JockeyOne-Regular.ttf) format("truetype");
 }
 
 body {
     background-color: #7E7768;
-    font-family: 'Nothing You Could Do', cursive;
+    font-family: "VT323", monospace;
+    /* font-family: "Jockey One", sans-serif; */
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 #ops-box,
 #inst-box,
-#form-content {
+#form-content,
+#solution-card {
     background-color: whitesmoke;
     width: 700px;
     height: 300px;
@@ -95,6 +110,7 @@ body {
 #ans-div {
     position: relative;
     top: 100px;
+    margin-bottom: 140px;
 }
 
 #not-psbl,
@@ -108,7 +124,12 @@ body {
     width: 240px;
 }
 
+#submitbtn {
+    margin: 0px;
+}
+
 #form-content {
+    height: 500px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -119,14 +140,14 @@ body {
     text-align: center;
     font-size: 1.2rem;
     width: 680px;
-    position: relative;
-    bottom: 30px;
+    /* position: relative;
+    bottom: 30px; */
 }
 
-#row-col {
+/* #row-col {
     position: relative;
     bottom: 15px;
-}
+} */
 
 #form-content label {
     display: inline-block;
@@ -152,27 +173,29 @@ body {
 }
 
 .form-sb {
-    font-size: 4rem;
+    font-size: 10rem;
     position: relative;
     z-index: 1;
-    left: -20px;
-    bottom: 7px;
+    left: -5px;
+    bottom: 20px;
 }
 
 .form-eb {
-    font-size: 4rem;
+    font-size: 10rem;
     position: relative;
     z-index: 1;
-    right: -19px;
-    bottom: 7px;
+    right: 9px;
+    bottom: 20px;
 }
 
 
 .form-entry {
-    width: 30px;
-    height: 30px;
-    font-size: 1.5rem;
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
     text-align: center;
+    border: 1px solid black;
+    margin: 4px;
 }
 
 
@@ -180,7 +203,8 @@ body {
 
     #ops-box,
     #inst-box,
-    #form-content {
+    #form-content,
+    #solution-card {
         width: 300px;
         height: 400px;
         margin: 20px auto;
@@ -191,6 +215,16 @@ body {
         align-items: center;
     }
 
+    #form-content {
+        width: 300px;
+        height: 500px;
+        top: 0px;
+    }
+
+    #solution-card {
+        height: 280px;
+    }
+
     #inst-box {
         height: 80px;
         text-align: center;
@@ -199,12 +233,7 @@ body {
 
     #ans-div {
         top: 15px;
-    }
-
-    #form-content {
-        width: 300px;
-        height: 400px;
-        top: 0px;
+        margin-bottom: 40px;
     }
 
     #inst-div {
@@ -212,7 +241,7 @@ body {
     }
 
     #form-div {
-        width: 280px;
+        width: 315px;
     }
 
 }
