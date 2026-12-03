@@ -18,17 +18,10 @@ class Matrix {
         this.grid = undefined;
         this.disc = undefined;
 
-        if (this.rows && this.cols) {
+        //if rows and cols defined, build random matrix of that size
+        //if all args undefined or invalid set of args, build random-sized matrix
+        this.genRandom();
 
-            //if rows and cols defined, build random matrix of that size
-            this.genRandom();
-
-        } else {
-
-            //if all args undefined or invalid set of args, build random-sized matrix
-            this.genRandom();
-
-        };
     };
 
     ///////
@@ -126,7 +119,7 @@ class Matrix {
                 let e;
                 (this.grid[r][c].value < 10) ? (e = ` ${this.grid[r][c].value}`) : (e = this.grid[r][c].value)
                 rowEntry.innerText = e;
-                if (this.grid[r][c].color) rowEntry.classList.add(grid[r][c].color);
+                if (this.grid[r][c].color) rowEntry.classList.add(this.grid[r][c].color);
                 newRow.append(rowEntry);
             };
             innerContainer.append(newRow);
@@ -184,8 +177,18 @@ class Matrix {
     //returns true if matrices match, false is they dont;
     static compareMatrices(s, u) {
 
-        //before iterating compare solution matrix and user matrix sizes. return string for incorrect size if applicable
-        if ((s.rows !== u.rows) || (s.cols !== u.cols)) return false;
+        //before iterating, compare solution matrix and user matrix sizes
+        if ((s.rows !== u.rows) || (s.cols !== u.cols)) {
+
+            for (let r = 0; r < u.rows; r++) {
+                for (let e = 0; e < u.cols; e++) {
+                    u.grid[r][e].color = 'red';
+                };
+            };
+
+            return false;
+        };
+
 
         let mismatch = false;
 
@@ -330,40 +333,40 @@ const illuminix = (function terraza() {
 
     };
 
-    //---need to remove matrix-specific logic from this---TO DO
     //function to display checkAns result
     //takes boolean as arg; (true is user answer correct, false if not)
     //if true, displays text that answer correct; if false, displays user's answer with incorrect part highlighted;
-    function displayCheckAns(correctBool) {
+    function displayCheckAns(c) {
 
         const solutionCard = document.createElement('div');
         solutionCard.id = 'solution-card';
 
-        if (correctBool) {
+        const result = document.createElement('div');
+        result.classList.add('result');
 
-            const correct = document.createElement('div');
-            correct.innerText = 'Correct!';
-            correct.classList.add('correct');
-
-            solutionCard.append(correct);
+        if (c) {
+            result.innerText = 'Correct!'
+            solutionCard.append(result);
 
         } else {
+            result.innerText = 'Incorrect answer';
 
-            const incorrect = document.createElement('div');
-            incorrect.innerText = 'Incorrect answer';
-            incorrect.classList.add('incorrect');
+            const tryagainButton = document.createElement('button');
+            tryagainButton.innerText = "Try again!";
+            tryagainButton.id = "tryagainbtn";
 
-            // solutionCard.append(incorrect, userMatrix.domPrint());
+            solutionCard.append(result, tryagainButton);
+        };
 
-            solutionCard.append(incorrect);
-
+        if (generalProblemType = 'matrix') {
+            solutionCard.append(userMatrix.domPrint());
         };
 
         solutionbox.append(solutionCard);
 
     };
 
-    //function to handle user answer submit
+    //callback function to handle user answer submit
     //resolves answer to boolean, calling displayCheckAns() to display result
     function answerSubmit() {
 
@@ -386,7 +389,6 @@ const illuminix = (function terraza() {
 
             console.log(solutionMatrix);
 
-            //true is returned if correct answer; false if not;
             displayCheckAns(Matrix.compareMatrices(solutionMatrix, userMatrix));
         };
 
@@ -539,11 +541,14 @@ const illuminix = (function terraza() {
 
         const matrixForm = document.createElement('form');
         matrixForm.id = 'matrix-form';
+        const formRowDiv = document.createElement('div');
+        formRowDiv.classList.add('form-row');
         const formInput = document.createElement('input');
         formInput.classList.add('form-entry');
         formInput.type = 'number';
         formInput.required;
-        matrixForm.append(formInput);
+        formRowDiv.append(formInput);
+        matrixForm.append(formRowDiv);
         formDiv.append(sb, matrixForm, eb);
         //end matrix form
 
@@ -560,7 +565,7 @@ const illuminix = (function terraza() {
 
         document.getElementById('answer-rows').focus();
 
-        submitButton.addEventListener('click', answerSubmit);
+        document.getElementById('submitbtn').addEventListener('click', answerSubmit);
     };
 
     //end matrix-specific functions

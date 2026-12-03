@@ -1,3 +1,5 @@
+/*global*/
+
 @font-face {
     font-family: "VT323", monospace;
     font-style: normal;
@@ -23,6 +25,12 @@ input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
+
+.red {
+    color: red;
+}
+
+/*end global*/
 
 #ops-box,
 #inst-box,
@@ -58,6 +66,10 @@ input::-webkit-inner-spin-button {
     position: relative;
     bottom: 15px;
     height: 140px;
+}
+
+#solution-card .outer-matrix {
+    bottom: 25px;
 }
 
 .matrix {
@@ -122,6 +134,14 @@ input::-webkit-inner-spin-button {
     padding: 10px;
     display: block;
     width: 240px;
+}
+
+#tryagainbtn {
+    position: absolute;
+    bottom: 20px;
+    height: 40px;
+    width: 200px;
+    font-size: 1.2rem;
 }
 
 #submitbtn {
@@ -198,6 +218,11 @@ input::-webkit-inner-spin-button {
     margin: 4px;
 }
 
+.result {
+    position: relative;
+    bottom: 10px;
+}
+
 
 @media only screen and (max-width: 720px) {
 
@@ -222,7 +247,7 @@ input::-webkit-inner-spin-button {
     }
 
     #solution-card {
-        height: 280px;
+        height: 400px;
     }
 
     #inst-box {
@@ -242,6 +267,12 @@ input::-webkit-inner-spin-button {
 
     #form-div {
         width: 315px;
+    }
+
+    .result {
+        margin: 15px auto;
+        position: relative;
+        bottom: 40px;
     }
 
 }
