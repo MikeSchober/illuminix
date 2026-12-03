@@ -178,6 +178,33 @@ class Matrix {
         return sumMatrix;
     };
 
+    //compare matrices
+    //takes matrix objs as args (s = solutionMatrix) (u = userMatrix)
+    //if there are any mismatch, highlights mismatch in red on userMatrix;
+    //returns true if matrices match, false is they dont;
+    static compareMatrices(s, u) {
+
+        //before iterating compare solution matrix and user matrix sizes. return string for incorrect size if applicable
+        if ((s.rows !== u.rows) || (s.cols !== u.cols)) return false;
+
+        let mismatch = false;
+
+        for (let r = 0; r < s.rows; r++) {
+            for (let e = 0; e < s.cols; e++) {
+                if (s.grid[r][e].value !== u.grid[r][e].value) {
+                    u.grid[r][e].color = 'red';
+                    mismatch = true;
+                };
+            };
+        };
+
+        if (!mismatch) {
+            return true;
+        } else {
+            return false;
+        };
+
+    };
 
     //subtMatrices
 
@@ -207,6 +234,8 @@ const illuminix = (function terraza() {
 
     //var holding solution matrix obj
     let solutionMatrix = undefined;
+
+    let userMatrix = undefined;
 
     //var to hold specific problem type for seeAnsCallback
     //needed bc cant add parameter when calling callback from eventlistener
@@ -301,14 +330,68 @@ const illuminix = (function terraza() {
 
     };
 
-    //function to build user-input answer into Matrix object and check it
-    function checkAns() {
+    //---need to remove matrix-specific logic from this---TO DO
+    //function to display checkAns result
+    //takes boolean as arg; (true is user answer correct, false if not)
+    //if true, displays text that answer correct; if false, displays user's answer with incorrect part highlighted;
+    function displayCheckAns(correctBool) {
 
+        const solutionCard = document.createElement('div');
+        solutionCard.id = 'solution-card';
 
+        if (correctBool) {
+
+            const correct = document.createElement('div');
+            correct.innerText = 'Correct!';
+            correct.classList.add('correct');
+
+            solutionCard.append(correct);
+
+        } else {
+
+            const incorrect = document.createElement('div');
+            incorrect.innerText = 'Incorrect answer';
+            incorrect.classList.add('incorrect');
+
+            // solutionCard.append(incorrect, userMatrix.domPrint());
+
+            solutionCard.append(incorrect);
+
+        };
+
+        solutionbox.append(solutionCard);
 
     };
 
-    //function to handle user solution submit
+    //function to handle user answer submit
+    //resolves answer to boolean, calling displayCheckAns() to display result
+    function answerSubmit() {
+
+        if (specificProblemType === 'matrixadd') {
+            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+
+            let f = document.getElementById('matrix-form');
+
+            let a = [];
+            for (let r of f.children) {
+                let row = [];
+                for (let i of r.querySelectorAll('.form-entry')) {
+                    row.push(Number(i.value));
+                }
+                a.push(row);
+            };
+
+            userMatrix = new Matrix();
+            userMatrix.gridToMatrix(a);
+
+            console.log(solutionMatrix);
+
+            //true is returned if correct answer; false if not;
+            displayCheckAns(Matrix.compareMatrices(solutionMatrix, userMatrix));
+        };
+
+
+    };
 
     //function to handle skip problem/new problem/reset
 
@@ -477,6 +560,7 @@ const illuminix = (function terraza() {
 
         document.getElementById('answer-rows').focus();
 
+        submitButton.addEventListener('click', answerSubmit);
     };
 
     //end matrix-specific functions
