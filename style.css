@@ -7,17 +7,16 @@
     src: url(./VT323/VT323-Regular.ttf) format("truetype");
 }
 
-@font-face {
-    font-family: "Jockey One", sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    src: url(./Jockey_One/JockeyOne-Regular.ttf) format("truetype");
-}
-
 body {
     background-color: #7E7768;
     font-family: "VT323", monospace;
     /* font-family: "Jockey One", sans-serif; */
+}
+
+button,
+input,
+select {
+    font-family: inherit;
 }
 
 input::-webkit-outer-spin-button,
@@ -37,7 +36,7 @@ input::-webkit-inner-spin-button {
 #form-content,
 #solution-card {
     background-color: whitesmoke;
-    width: 700px;
+    width: 760px;
     height: 300px;
     margin: 20px auto;
     position: relative;
@@ -66,6 +65,7 @@ input::-webkit-inner-spin-button {
     position: relative;
     bottom: 15px;
     height: 140px;
+    width: 370px;
 }
 
 #solution-card .outer-matrix {
@@ -95,18 +95,34 @@ input::-webkit-inner-spin-button {
     top: 13px; */
 }
 
+#solution-card .sign {
+    position: relative;
+    bottom: 10px;
+}
+
 .sb {
     font-size: 10rem;
     position: relative;
     /* bottom: 11px; */
-    left: 12px;
+    /* left: 12px;
+    left: 15px; */
+    left: 35px;
 }
 
 .eb {
     font-size: 10rem;
     position: relative;
     /* bottom: 11px; */
-    right: 15px;
+    /* right: 15px; */
+    right: 35px;
+}
+
+#ops-box .sb {
+    left: 15px;
+}
+
+#ops-box .eb {
+    right: 15px
 }
 
 /* #modal {
@@ -133,7 +149,7 @@ input::-webkit-inner-spin-button {
     font-size: 1.3rem;
     padding: 10px;
     display: block;
-    width: 240px;
+    width: 300px;
 }
 
 #tryagainbtn {
@@ -146,6 +162,7 @@ input::-webkit-inner-spin-button {
 
 #submitbtn {
     margin: 0px;
+    width: 240px;
 }
 
 #form-content {
@@ -196,7 +213,7 @@ input::-webkit-inner-spin-button {
     font-size: 10rem;
     position: relative;
     z-index: 1;
-    left: -5px;
+    left: 9px;
     bottom: 20px;
 }
 
@@ -224,7 +241,7 @@ input::-webkit-inner-spin-button {
 }
 
 
-@media only screen and (max-width: 720px) {
+@media only screen and (max-width: 760px) {
 
     #ops-box,
     #inst-box,
@@ -250,6 +267,11 @@ input::-webkit-inner-spin-button {
         height: 400px;
     }
 
+    #solution-card .sign {
+        position: relative;
+        bottom: 40px;
+    }
+
     #inst-box {
         height: 80px;
         text-align: center;
@@ -266,7 +288,8 @@ input::-webkit-inner-spin-button {
     }
 
     #form-div {
-        width: 315px;
+        width: 370px;
+        margin: 0px;
     }
 
     .result {

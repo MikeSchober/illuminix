@@ -117,7 +117,7 @@ class Matrix {
             for (let c = 0; c < this.cols; c++) {
                 const rowEntry = document.createElement('span');
                 let e;
-                (this.grid[r][c].value < 10) ? (e = ` ${this.grid[r][c].value}`) : (e = this.grid[r][c].value)
+                ((this.grid[r][c].value < 10) && (this.grid[r][c].value >= 0)) ? (e = ` ${this.grid[r][c].value}`) : (e = this.grid[r][c].value)
                 rowEntry.innerText = e;
                 if (this.grid[r][c].color) rowEntry.classList.add(this.grid[r][c].color);
                 newRow.append(rowEntry);
@@ -154,6 +154,9 @@ class Matrix {
     //takes matrix objs as args
     //returns the sum as a single matrix obj
     static addMatrices(m1, m2) {
+
+        //validate that the operation can be done, or return undefined;
+        if ((m1.rows !== m2.rows) || (m1.cols !== m2.cols)) return undefined;
 
         const sumGrid = [];
         for (let r = 0; r < m1.rows; r++) {
@@ -278,6 +281,7 @@ const illuminix = (function terraza() {
 
         solutionCard.append(sign, solutionMatrix.domPrint());
         solutionbox.append(solutionCard);
+        clearDisplay(ansbox);
 
     };
 
@@ -300,6 +304,17 @@ const illuminix = (function terraza() {
 
     };
 
+    //callback function for not psbl button
+    function opNotPsbl() {
+
+        if (specificProblemType === 'matrixadd') {
+            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+        };
+
+        (solutionMatrix === undefined) ? displayCheckAns(true, false) : displayCheckAns(false, false);
+
+    };
+
     //function to generate buttons for the problem ui
     //takes as args: bool for disp of "not psbl"btn, global var for type of problem set (boolean... true for test, false for review), global var for problem type (matrix, log, etc) (string)
     function generateButtons(npBtn, testSet, problemType) {
@@ -312,6 +327,7 @@ const illuminix = (function terraza() {
             ansbox.append(notPsbl);
 
             //assign eventlistener
+            notPsbl.addEventListener('click', opNotPsbl);
         };
 
         if (testSet) {
@@ -333,10 +349,20 @@ const illuminix = (function terraza() {
 
     };
 
+    //callback function to handle try again button
+    function tryAgain() {
+
+        clearDisplay(solutionbox);
+        clearDisplay(ansbox);
+
+        inputAnswer();
+
+    };
+
     //function to display checkAns result
-    //takes boolean as arg; (true is user answer correct, false if not)
+    //takes args... c (bool... true if user answer correct, false if not), d (bool... true to display user answer, false to not);
     //if true, displays text that answer correct; if false, displays user's answer with incorrect part highlighted;
-    function displayCheckAns(c) {
+    function displayCheckAns(c, d = true) {
 
         const solutionCard = document.createElement('div');
         solutionCard.id = 'solution-card';
@@ -359,10 +385,14 @@ const illuminix = (function terraza() {
         };
 
         if (generalProblemType = 'matrix') {
-            solutionCard.append(userMatrix.domPrint());
+            if (d) solutionCard.append(userMatrix.domPrint());
         };
 
         solutionbox.append(solutionCard);
+        clearDisplay(ansbox);
+
+        if (document.getElementById('tryagainbtn')) document.getElementById('tryagainbtn').addEventListener('click', tryAgain);
+
 
     };
 
@@ -386,8 +416,6 @@ const illuminix = (function terraza() {
 
             userMatrix = new Matrix();
             userMatrix.gridToMatrix(a);
-
-            console.log(solutionMatrix);
 
             displayCheckAns(Matrix.compareMatrices(solutionMatrix, userMatrix));
         };
@@ -553,7 +581,7 @@ const illuminix = (function terraza() {
         //end matrix form
 
         const submitButton = document.createElement('button');
-        submitButton.innerText = "submit";
+        submitButton.innerText = "Submit";
         submitButton.id = "submitbtn";
 
         formContent.append(instDiv, rowColDiv, formDiv, submitButton);
