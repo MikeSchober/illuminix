@@ -175,8 +175,8 @@ class Matrix {
     };
 
     //compare matrices
-    //takes matrix objs as args (s = solutionMatrix) (u = userMatrix)
-    //if there are any mismatch, highlights mismatch in red on userMatrix;
+    //takes matrix objs as args (s = solution matrix) (u = user matrix)
+    //if there are any mismatch, highlights mismatch in red on user matrix;
     //returns true if matrices match, false is they dont;
     static compareMatrices(s, u) {
 
@@ -234,14 +234,11 @@ const illuminix = (function terraza() {
     const ansbox = document.getElementById('ans-div');
     const solutionbox = document.getElementById('solution-div');
 
-    //vars holding matrix objs
-    let mOne = undefined;
-    let mTwo = undefined;
-
     //var holding solution matrix obj
-    let solutionMatrix = undefined;
+    let solution = undefined;
 
-    let userMatrix = undefined;
+    //var holding user solution entry
+    let userEntry = undefined;
 
     //var to hold specific problem type for seeAnsCallback
     //needed bc cant add parameter when calling callback from eventlistener
@@ -256,6 +253,16 @@ const illuminix = (function terraza() {
     // let testSet = undefined;
     let testSet = true;
 
+    ///////
+    //matrix-specific vars
+
+    //vars holding matrix objs
+    let mOne = undefined;
+    let mTwo = undefined;
+
+    //end matrix-specific vars
+    ///////
+
     //end global vars
     ///////
 
@@ -269,7 +276,7 @@ const illuminix = (function terraza() {
     function seeSolution() {
 
         if (specificProblemType === 'matrixadd') {
-            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+            solution = Matrix.addMatrices(mOne, mTwo);
         };
 
         const solutionCard = document.createElement('div');
@@ -279,7 +286,7 @@ const illuminix = (function terraza() {
         sign.innerText = '=';
         sign.classList.add('sign');
 
-        solutionCard.append(sign, solutionMatrix.domPrint());
+        solutionCard.append(sign, solution.domPrint());
         solutionbox.append(solutionCard);
         clearDisplay(ansbox);
 
@@ -304,14 +311,51 @@ const illuminix = (function terraza() {
 
     };
 
+    //function to display checkAns result
+    //takes args... c (bool... true if user answer correct, false if not), d (bool... true to display user answer, false to not);
+    //if true, displays text that answer correct; if false, displays user's answer with incorrect part highlighted;
+    function displayCheckAns(c, d = true) {
+
+        const solutionCard = document.createElement('div');
+        solutionCard.id = 'solution-card';
+
+        const result = document.createElement('div');
+        result.classList.add('result');
+
+        if (c) {
+            result.innerText = 'Correct!'
+            solutionCard.append(result);
+
+        } else {
+            result.innerText = 'Incorrect answer';
+
+            const tryagainButton = document.createElement('button');
+            tryagainButton.innerText = "Try again!";
+            tryagainButton.id = "tryagainbtn";
+
+            solutionCard.append(result, tryagainButton);
+        };
+
+        if (generalProblemType = 'matrix') {
+            if (d) solutionCard.append(userEntry.domPrint());
+        };
+
+        solutionbox.append(solutionCard);
+        clearDisplay(ansbox);
+
+        if (document.getElementById('tryagainbtn')) document.getElementById('tryagainbtn').addEventListener('click', tryAgain);
+
+
+    };
+
     //callback function for not psbl button
     function opNotPsbl() {
 
         if (specificProblemType === 'matrixadd') {
-            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+            solution = Matrix.addMatrices(mOne, mTwo);
         };
 
-        (solutionMatrix === undefined) ? displayCheckAns(true, false) : displayCheckAns(false, false);
+        (solution === undefined) ? displayCheckAns(true, false) : displayCheckAns(false, false);
 
     };
 
@@ -359,49 +403,13 @@ const illuminix = (function terraza() {
 
     };
 
-    //function to display checkAns result
-    //takes args... c (bool... true if user answer correct, false if not), d (bool... true to display user answer, false to not);
-    //if true, displays text that answer correct; if false, displays user's answer with incorrect part highlighted;
-    function displayCheckAns(c, d = true) {
-
-        const solutionCard = document.createElement('div');
-        solutionCard.id = 'solution-card';
-
-        const result = document.createElement('div');
-        result.classList.add('result');
-
-        if (c) {
-            result.innerText = 'Correct!'
-            solutionCard.append(result);
-
-        } else {
-            result.innerText = 'Incorrect answer';
-
-            const tryagainButton = document.createElement('button');
-            tryagainButton.innerText = "Try again!";
-            tryagainButton.id = "tryagainbtn";
-
-            solutionCard.append(result, tryagainButton);
-        };
-
-        if (generalProblemType = 'matrix') {
-            if (d) solutionCard.append(userMatrix.domPrint());
-        };
-
-        solutionbox.append(solutionCard);
-        clearDisplay(ansbox);
-
-        if (document.getElementById('tryagainbtn')) document.getElementById('tryagainbtn').addEventListener('click', tryAgain);
-
-
-    };
 
     //callback function to handle user answer submit
     //resolves answer to boolean, calling displayCheckAns() to display result
     function answerSubmit() {
 
         if (specificProblemType === 'matrixadd') {
-            solutionMatrix = Matrix.addMatrices(mOne, mTwo);
+            solution = Matrix.addMatrices(mOne, mTwo);
 
             let f = document.getElementById('matrix-form');
 
@@ -414,12 +422,33 @@ const illuminix = (function terraza() {
                 a.push(row);
             };
 
-            userMatrix = new Matrix();
-            userMatrix.gridToMatrix(a);
+            userEntry = new Matrix();
+            userEntry.gridToMatrix(a);
 
-            displayCheckAns(Matrix.compareMatrices(solutionMatrix, userMatrix));
+            displayCheckAns(Matrix.compareMatrices(solution, userEntry));
         };
 
+
+    };
+
+    //function to reset the dom and all vars
+    function resetAll() {
+
+        clearDisplay(opsbox);
+        clearDisplay(instbox);
+        clearDisplay(ansbox);
+        clearDisplay(solutionbox);
+
+        if (generalProblemType === 'matrix') {
+            mOne = undefined;
+            mTwo = undefined;
+        };
+
+        solution = undefined;
+        userEntry = undefined;
+        generalProblemType = undefined;
+        specificProblemType = undefined;
+        testSet = undefined;
 
     };
 
