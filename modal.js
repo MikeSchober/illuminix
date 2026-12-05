@@ -28,6 +28,21 @@ const modallogic = (function m() {
 
     };
 
+    //callback function for submit modal selections
+    function chooseSession() {
+
+        let form = document.getElementById('menuform');
+
+        const fd = new FormData(form);
+        const topics = fd.getAll('topic');
+        const concepts = fd.getAll('concept');
+
+        //need to figure out organization before writing logic to shuffle the concepts array
+        //likely need map of {topic: [concept1, concept2, etc]};
+        //need to decide how to structure the calling of each problem-generate function
+
+    };
+
     function buildModal() {
 
         const modal = document.createElement('div');
@@ -39,6 +54,9 @@ const modallogic = (function m() {
         const modalInst = document.createElement('div');
         modalInst.id = 'modal-inst';
         modalInst.innerText = 'Select math topic and/or specific concept(s):'
+
+        const menuForm = document.createElement('form');
+        menuForm.id = 'menuform';
 
         const menuList = document.createElement('ul');
         menuList.id = 'menulist';
@@ -55,6 +73,7 @@ const modallogic = (function m() {
             outerCheckbox.classList.add('item-check');
             outerCheckbox.type = 'checkbox';
             outerCheckbox.value = k;
+            outerCheckbox.name = 'topic';
             outerLabel.append(outerCheckbox);
             menuitem.append(outerLabel);
 
@@ -72,6 +91,7 @@ const modallogic = (function m() {
                 innerCheckbox.classList.add('inner-checkbox');
                 innerCheckbox.type = 'checkbox';
                 innerCheckbox.value = s;
+                innerCheckbox.name = 'concept';
                 innerLabel.append(innerCheckbox);
                 subitem.append(innerLabel);
 
@@ -83,11 +103,18 @@ const modallogic = (function m() {
 
         };
 
-        modalContent.append(modalInst, menuList)
+        menuForm.append(menuList);
+
+        const modalSubmit = document.createElement('button');
+        modalSubmit.id = 'session-submit';
+        modalSubmit.innerText = 'Start session';
+
+        modalContent.append(modalInst, menuForm, modalSubmit);
         modal.append(modalContent);
         document.querySelector('body').append(modal);
 
-        modal.addEventListener('click', closeModal)
+        // modal.addEventListener('click', closeModal)
+        document.getElementById('session-submit').addEventListener('click', chooseSession);
 
     };
 

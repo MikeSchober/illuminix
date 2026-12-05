@@ -240,6 +240,10 @@ const illuminix = (function terraza() {
     //var holding user solution entry
     let userEntry = undefined;
 
+    //vars to hold topic and concept sets for user session
+    // let topicSet = undefined;
+    // let conceptSet = undefined;
+
     //var to hold specific problem type for seeAnsCallback
     //needed bc cant add parameter when calling callback from eventlistener
     let specificProblemType = undefined;
@@ -461,7 +465,7 @@ const illuminix = (function terraza() {
 
 
     ///////
-    //matrix-specific fucnctions
+    //matrix-specific functions
 
     //function to generate matrix addition problem and display it in dom
     function generateMatrixAdd() {

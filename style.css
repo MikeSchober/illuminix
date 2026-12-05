@@ -249,6 +249,7 @@ input::-webkit-inner-spin-button {
     min-height: 300px;
     background-color: aliceblue;
     padding: 10px;
+    position: relative;
 }
 
 #modal-inst {
@@ -267,6 +268,17 @@ input::-webkit-inner-spin-button {
 .sublist {
     list-style: none;
     /* font-size: 1.1rem; */
+}
+
+#session-submit {
+    height: 50px;
+    width: 200px;
+    font-size: 1.2rem;
+    display: block;
+    margin: 10px auto;
+    position: absolute;
+    bottom: 0px;
+    left: 58px;
 }
 
 @media only screen and (max-width: 760px) {
