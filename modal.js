@@ -164,6 +164,13 @@ const modallogic = (function m() {
         const modalContent = document.createElement('div');
         modalContent.id = 'modal-content';
 
+        const logoDiv = document.createElement('div');
+        logoDiv.id = "mlogo-div";
+        const modalLogo = document.createElement('img');
+        modalLogo.id = 'modal-logo';
+        modalLogo.src = './img/dark.svg'
+        logoDiv.append(modalLogo);
+
         const modalInst = document.createElement('div');
         modalInst.id = 'modal-inst';
         modalInst.innerText = 'Select math topic and/or specific concept(s):'
@@ -222,7 +229,7 @@ const modallogic = (function m() {
         modalSubmit.id = 'session-submit';
         modalSubmit.innerText = 'Start session';
 
-        modalContent.append(modalInst, menuForm, modalSubmit);
+        modalContent.append(logoDiv, modalInst, menuForm, modalSubmit);
         modal.append(modalContent);
         document.querySelector('body').append(modal);
 

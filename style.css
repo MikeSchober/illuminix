@@ -8,7 +8,8 @@
 }
 
 body {
-    background-color: #7E7768;
+    /* background-color: #7E7768; */
+    background-color: #5b5b5a;
     font-family: "VT323", monospace;
     /* font-family: "Jockey One", sans-serif; */
 }
@@ -30,6 +31,16 @@ input::-webkit-inner-spin-button {
 }
 
 /*end global*/
+
+#logo-cont {
+    height: 120px;
+}
+
+#logo-img {
+    width: 900px;
+    margin: 10px auto;
+    display: block;
+}
 
 #ops-box,
 #inst-box,
@@ -56,6 +67,11 @@ input::-webkit-inner-spin-button {
     font-size: 1.3rem;
 }
 
+#chall-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
 
 .outer-matrix {
     display: flex;
@@ -234,7 +250,7 @@ input::-webkit-inner-spin-button {
 #modal {
     background-color: #000000bd;
     z-index: 1;
-    position: absolute;
+    position: fixed;
     height: 100%;
     width: 100%;
     top: 0px;
@@ -247,11 +263,25 @@ input::-webkit-inner-spin-button {
 
 #modal-content {
     width: 300px;
-    min-height: 300px;
+    min-height: 380px;
     background-color: aliceblue;
     padding: 10px;
     position: relative;
 }
+
+#mlogo-div {
+    width: 300px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#modal-logo {
+    width: 500px;
+}
+
 
 #modal-inst {
     width: 250px;
@@ -284,6 +314,20 @@ input::-webkit-inner-spin-button {
 
 @media only screen and (max-width: 760px) {
 
+    #logo-cont {
+        width: 300px;
+        margin: 0px auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    #logo-img {
+        width: 500px;
+    }
+
     #ops-box,
     #inst-box,
     #form-content,
@@ -292,16 +336,26 @@ input::-webkit-inner-spin-button {
         height: 400px;
         margin: 20px auto;
         position: relative;
-        top: 15px;
+        /* top: 15px; */
+        /* top: 0px; */
+        top: -22px;
         flex-direction: column;
         justify-content: center;
         align-items: center;
+    }
+
+    #chall-div {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        display: flex;
     }
 
     #form-content {
         width: 300px;
         height: 500px;
         top: 0px;
+        /* top: -7px; */
     }
 
     #solution-card {
@@ -320,8 +374,10 @@ input::-webkit-inner-spin-button {
     }
 
     #ans-div {
-        top: 15px;
-        margin-bottom: 40px;
+        /* top: 15px; */
+        /* top: 0px; */
+        top: -22px;
+        margin-bottom: 15px;
     }
 
     #inst-div {

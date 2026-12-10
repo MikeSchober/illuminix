@@ -78,6 +78,7 @@ const illuminixlogic = {
 
             // instbox.append(inst);
             const returnedDiv = document.createElement('div');
+            returnedDiv.id = 'chall-div';
             returnedDiv.append(mOne.domPrint(), sign, mTwo.domPrint());
             // generateButtons(true, testSet, generalProblemType);
 
