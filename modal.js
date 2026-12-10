@@ -77,6 +77,17 @@ const modallogic = (function m() {
 
 
     //need to assign shownext to next/skip button via eventlistener
+    //event delegation to add eventlistener to these buttons
+    document.getElementById('solution-div').addEventListener('click', (e) => {
+
+        console.log(e.target.id);
+
+        if (e.target.id === "nextbtn") {
+            console.log(`next! counter ${questionNum}`);
+            showNext();
+        };
+
+    });
 
 
     //callback function for submit modal selections;

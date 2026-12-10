@@ -195,7 +195,7 @@ class Matrix {
             sumGrid.push(sumRow);
         };
 
-        console.log(sumGrid)
+        console.log(`sumgrid: ${sumGrid}`);
 
         const sumMatrix = new Matrix();
         sumMatrix.gridToMatrix(sumGrid);

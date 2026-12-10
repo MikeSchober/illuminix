@@ -20,7 +20,7 @@ function render(challengeObj) {
     function clearDisplay(domEl) {
 
         while (domEl.firstChild) {
-            domEl.removeChild(domEl.lastChild);
+            domEl.lastChild.remove();
         };
 
     };
@@ -54,7 +54,6 @@ function render(challengeObj) {
 
     //callback function for user answer submit;
     //displays result in the dom;
-    //BUG HERE... correct answer not producting a correct indication---START HERE
     function displayCheckAns() {
 
         let c = undefined;
@@ -68,8 +67,12 @@ function render(challengeObj) {
         } else {
 
             //function from obj that checks answer (returns obj {correct: boolean (correct/incorrect), answer: Matrix obj});
-            c = challengeObj.checkans()['correct'];
-            a = challengeObj.checkans()['answer'];
+            const r = challengeObj.checkans();
+            c = r['correct'];
+            a = r['answer'];
+
+            // c = challengeObj.checkans()['correct'];
+            // a = challengeObj.checkans()['answer'];
 
         };
 
@@ -86,7 +89,14 @@ function render(challengeObj) {
 
         if (c) {
             result.innerText = 'Correct!'
-            solutionCard.append(result);
+
+            const nextButton = document.createElement('button');
+            nextButton.innerText = "Next challenge!";
+            nextButton.id = "nextbtn";
+
+            solutionCard.append(result, nextButton);
+
+            //add next button
 
         } else {
             result.innerText = 'Incorrect answer';
@@ -120,7 +130,7 @@ function render(challengeObj) {
         clearDisplay(ansbox);
 
         //appends ui component to ans-div;
-        ansbox.append(challengeObj.ui);
+        ansbox.append(challengeObj.ui());
 
         //add eventlistener to submit button on problem ui
         document.getElementById('submitbtn').addEventListener('click', displayCheckAns);
@@ -129,6 +139,8 @@ function render(challengeObj) {
 
     //callback function to handle try again button
     function tryAgain() {
+
+        userEntry = true;
 
         clearDisplay(solutionbox);
         clearDisplay(ansbox);
@@ -143,7 +155,6 @@ function render(challengeObj) {
 
         userEntry = false;
         displayCheckAns();
-
 
     };
 

@@ -103,8 +103,11 @@ const illuminixlogic = {
                     a.push(row);
                 };
 
-                userE = new Matrix();
+                const userE = new Matrix();
                 userE.gridToMatrix(a);
+
+                console.log('userE:')
+                console.log(userE);
 
                 return {
                     correct: Matrix.compareMatrices(solution, userE),
@@ -145,7 +148,7 @@ const illuminixlogic = {
             genInst(topic),
             generatedProblem,
             solution,
-            ui.matrixui,
+            ui['matrixui'],
             checkans,
             psblUndef,
             graded

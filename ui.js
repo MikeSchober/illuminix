@@ -1,62 +1,46 @@
 "use strict"
 
 
-const ui = (function u() {
+const ui = {
 
-    ///////
-    //global vars
-
-    // const ansbox = document.getElementById('ans-div');
-
-    let matrixui = undefined;
-    let numberui = undefined;
-    let multchoiceui = undefined;
-
-    //end global vars
-    ///////
-
-    ///////
-    //functions scoped to the iife
-
-    ///////
     //matrix ui
+    //function to allow user to build matrix answer (matrix ui)
+    //returns blank matrix form for the dom (for display in ans-div below the problem display)
+    matrixui: function () {
 
-    //callback function for change events on the matrix form size selects;
-    //called within buildMatrixUI;
-    function ansSizeAdj() {
+        //callback function for change events on the matrix form size selects;
+        //called within buildMatrixUI;
+        function ansSizeAdj() {
 
-        const mForm = document.getElementById('matrix-form');
-        const rowSelect = document.getElementById('answer-rows');
-        const colSelect = document.getElementById('answer-cols');
+            const mForm = document.getElementById('matrix-form');
+            const rowSelect = document.getElementById('answer-rows');
+            const colSelect = document.getElementById('answer-cols');
 
-        while (mForm.firstChild) {
-            mForm.removeChild(mForm.lastChild);
-        };
+            while (mForm.firstChild) {
+                mForm.removeChild(mForm.lastChild);
+            };
 
-        for (let i = 0; i < Number(rowSelect.value); i++) {
+            for (let i = 0; i < Number(rowSelect.value); i++) {
 
-            const formRowDiv = document.createElement('div');
-            formRowDiv.classList.add('form-row');
+                const formRowDiv = document.createElement('div');
+                formRowDiv.classList.add('form-row');
 
-            for (let c = 0; c < Number(colSelect.value); c++) {
+                for (let c = 0; c < Number(colSelect.value); c++) {
 
-                const formInput = document.createElement('input');
-                formInput.classList.add('form-entry');
-                formInput.type = 'number';
-                formInput.required;
-                formRowDiv.append(formInput);
+                    const formInput = document.createElement('input');
+                    formInput.classList.add('form-entry');
+                    formInput.type = 'number';
+                    formInput.required;
+                    formRowDiv.append(formInput);
+
+                };
+
+                mForm.append(formRowDiv);
 
             };
 
-            mForm.append(formRowDiv);
-
         };
 
-    };
-
-    //function to allow user to build matrix answer (matrix ui)
-    //returns blank matrix form for the dom (for display in ans-div below the problem display)
-    function buildMatrixUI() {
 
         const formContent = document.createElement('div');
         formContent.id = "form-content";
@@ -151,33 +135,24 @@ const ui = (function u() {
         return formContent;
 
         // document.getElementById('submitbtn').addEventListener('click', answerSubmit);
-    };
+    },
 
-    matrixui = buildMatrixUI();
-
-    //end matrix ui
-    ///////
-
-    ///////
-    //logic for number-entry ui
-    ///////
-
-    ///////
-    //logic for mult choice ui
-    ///////
-
-    //end functions scoped to the iife
-    ///////
+    //number entry ui
+    numberui: function () {
 
 
-    ///////
-    //public...
-    return {
-        matrixui,
-        numberui,
-        multchoiceui
+    },
 
-    };
-    ///////
 
-})()
+    //multiple choice ui
+    multchoiceui: function () {
+
+
+
+
+    }
+
+
+
+
+};
