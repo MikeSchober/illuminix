@@ -86,7 +86,7 @@ const illuminixlogic = {
 
         //function that checks user's answer for addition problem
         //takes no args; accesses the dom to build user answer into Matrix obj and check it;
-        //returns boolean (correct/incorrect)
+        //returns obj {correct: boolean (correct/incorrect), answer: Matrix obj} 
         function checkAdd() {
 
             solution = Matrix.addMatrices(mOne, mTwo);
@@ -106,12 +106,18 @@ const illuminixlogic = {
                 userE = new Matrix();
                 userE.gridToMatrix(a);
 
-                return Matrix.compareMatrices(solution, userE);
+                return {
+                    correct: Matrix.compareMatrices(solution, userE),
+                    answer: userE
+                };
 
             } else {
 
                 //if solution is undefined and this function is run, the user is incorrect;
-                return false;
+                return {
+                    correct: false,
+                    answer: userE
+                };
 
             };
 

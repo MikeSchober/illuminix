@@ -8,8 +8,8 @@ function render(challengeObj) {
     const ansbox = document.getElementById('ans-div');
     const solutionbox = document.getElementById('solution-div');
 
-    //var holding user solution entry
-    let userEntry = undefined;
+    //var holding boolean as to whether or not user submitted solution;
+    let userEntry = true;
 
 
     ///////
@@ -54,29 +54,28 @@ function render(challengeObj) {
 
     //callback function for user answer submit;
     //displays result in the dom;
+    //BUG HERE... correct answer not producting a correct indication---START HERE
     function displayCheckAns() {
 
         let c = undefined;
+        let a = undefined;
 
-        if ((challengeObj.solution === undefined) && (userEntry === undefined)) {
+        //for op not psbl submit...
+        if ((userEntry === false)) {
 
-            c = true;
-
-        } else if (userEntry !== undefined) {
-
-            //function from obj that checks answer (returns bool for correct/incorrect);
-            c = challengeObj.checkans();
+            (challengeObj.solution === undefined) ? (c = true) : (c = false);
 
         } else {
 
-            //if userEntry is undefined but challenegeObj.solution is not undefined, user is incorrect
-            c = false;
+            //function from obj that checks answer (returns obj {correct: boolean (correct/incorrect), answer: Matrix obj});
+            c = challengeObj.checkans()['correct'];
+            a = challengeObj.checkans()['answer'];
 
         };
 
 
-        //if userEntry === undefined, dont display the user answer
-        const displayAnswer = (userEntry !== undefined);
+        //if userEntry === false, dont display the user answer
+        const displayAnswer = (userEntry !== false);
 
 
         const solutionCard = document.createElement('div');
@@ -102,7 +101,7 @@ function render(challengeObj) {
         };
 
         //displays answer if userEntry !== undefined;
-        if (displayAnswer) solutionCard.append(userEntry.domPrint());
+        if ((displayAnswer) && (a)) solutionCard.append(a.domPrint());
 
         solutionbox.append(solutionCard);
         clearDisplay(ansbox);
@@ -140,12 +139,13 @@ function render(challengeObj) {
 
     //can likely delete... refactored to one function that works for all solution submit...
     //callback function for not psbl button
-    // function opNotPsbl() {
+    function opNotPsbl() {
 
-    //     //if both challengeObj.solution and userEntry === undefined, displays correct; else display incorrect;
-    //     displayCheckAns();
+        userEntry = false;
+        displayCheckAns();
 
-    // };
+
+    };
 
 
     //function to generate buttons for the problem ui
@@ -160,7 +160,7 @@ function render(challengeObj) {
             ansbox.append(notPsbl);
 
             //assign eventlistener
-            notPsbl.addEventListener('click', displayCheckAns);
+            notPsbl.addEventListener('click', opNotPsbl);
         };
 
         if (graded) {

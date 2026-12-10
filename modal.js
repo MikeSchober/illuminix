@@ -51,11 +51,12 @@ const modallogic = (function m() {
         if (allQuestions[questionNum]) {
 
             //to render next problem in ui...
-            const moduleName = allQuestions[questionNum][topic];
-            const conceptName = allQuestions[questionNum][concept];
+            const moduleName = allQuestions[questionNum]['topic'];
+            const conceptName = allQuestions[questionNum]['concept'];
 
             //obj that holds all data needed to render the problem
-            const logicObj = illuminixlogic[moduleName][conceptName];
+            const logicObj = illuminixlogic[moduleName](conceptName);
+            console.log(logicObj);
 
             //render's the problem and assigns eventlisteners to handle the solution, etc.
             //resets dom as well
@@ -125,12 +126,11 @@ const modallogic = (function m() {
         for (let c = 0; ((c < numq) || (c < concepts.length)); c++) {
 
             if (concepts[c]) {
-                console.log(concepts[c]);
                 allQuestions.push((reverseMap.get(concepts[c])));
                 if (allQuestions.length > 1) swapRandom(allQuestions);
             } else {
-                console.log(allQuestions.length);
-                const duplicate = { ...allQuestions[Math.floor(Math.random * allQuestions.length)] };
+                const r = Math.floor(Math.random() * allQuestions.length);
+                const duplicate = { ...allQuestions[r] };
                 allQuestions.push(duplicate);
                 if (allQuestions.length > 2) swapRandom(allQuestions);
             };
