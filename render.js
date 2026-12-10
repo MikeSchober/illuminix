@@ -66,8 +66,10 @@ function render(challengeObj) {
 
         } else {
 
+            const userAnswer = challengeObj.ui.extractAnswer();
+
             //function from obj that checks answer (returns obj {correct: boolean (correct/incorrect), answer: Matrix obj});
-            const r = challengeObj.checkans();
+            const r = challengeObj.checkans(userAnswer);
             c = r['correct'];
             a = r['answer'];
 
@@ -130,7 +132,7 @@ function render(challengeObj) {
         clearDisplay(ansbox);
 
         //appends ui component to ans-div;
-        ansbox.append(challengeObj.ui());
+        ansbox.append(challengeObj.ui.buildUI());
 
         //add eventlistener to submit button on problem ui
         document.getElementById('submitbtn').addEventListener('click', displayCheckAns);

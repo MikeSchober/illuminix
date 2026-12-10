@@ -86,23 +86,23 @@ const illuminixlogic = {
         };
 
         //function that checks user's answer for addition problem
-        //takes no args; accesses the dom to build user answer into Matrix obj and check it;
+        //takes matrix in form of nested array as arg;
         //returns obj {correct: boolean (correct/incorrect), answer: Matrix obj} 
-        function checkAdd() {
+        function checkAdd(a) {
 
             solution = Matrix.addMatrices(mOne, mTwo);
 
             if (solution !== undefined) {
-                let f = document.getElementById('matrix-form');
+                // let f = document.getElementById('matrix-form');
 
-                let a = [];
-                for (let r of f.children) {
-                    let row = [];
-                    for (let i of r.querySelectorAll('.form-entry')) {
-                        row.push(Number(i.value));
-                    }
-                    a.push(row);
-                };
+                // let a = [];
+                // for (let r of f.children) {
+                //     let row = [];
+                //     for (let i of r.querySelectorAll('.form-entry')) {
+                //         row.push(Number(i.value));
+                //     }
+                //     a.push(row);
+                // };
 
                 const userE = new Matrix();
                 userE.gridToMatrix(a);
