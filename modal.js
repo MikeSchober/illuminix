@@ -8,8 +8,27 @@ const modallogic = (function m() {
     //for now.. global var to hold map that contains general problem type name and specific problems types (for diplay in menu on modal)
     //---maybe get these from the classes themselves later
     const allModules = new Map();
-    allModules.set('matrix', ['matrixadd']);
+    allModules.set('matrix', ['matrix addition']);
 
+    //reverse map for use in taking formdata entry and building objs with topic/concept;
+    //keys are form names for the concepts, values are objs {topic: topic, concept: concept};
+    const reverseMap = new Map();
+    reverseMap.set('matrix addition', {
+        topic: 'matrix',
+        concept: 'addition'
+    });
+
+    //var to hold graded boolean (bool);
+    let graded = undefined;
+
+    //var to hold number of user-requested questions (number);
+    let numq = undefined;
+
+    //var to hold array of objs that hold user's topic/concept choices [{topic: topic, concept: concept}, {}, ...];
+    const allQuestions = [];
+
+    //var to hold index of current question (from allQuestions array);
+    let questionNum = 0;
 
     //end global vars
     ///////
@@ -18,28 +37,111 @@ const modallogic = (function m() {
     ///////
     //functions scoped to iife
 
-    function closeModal(e) {
+    function closeModal() {
+        document.getElementById('modal').remove();
+    };
 
-        console.log(e.target.id)
+    //callback function that resets the ui and shows next problem;
+    //uses counter to walk through each element in shuffled array...
+    //called by click on next/skip button
+    //if no next problem, shows summary (later... for now does nothing);
+    //returns undefined; side effect;
+    function showNext() {
 
-        if (e.target.id === 'modal') {
-            document.getElementById('modal').remove();
+        if (allQuestions[questionNum]) {
+
+            //to render next problem in ui...
+            const moduleName = allQuestions[questionNum][topic];
+            const conceptName = allQuestions[questionNum][concept];
+
+            //obj that holds all data needed to render the problem
+            const logicObj = illuminixlogic[moduleName][conceptName];
+
+            //render's the problem and assigns eventlisteners to handle the solution, etc.
+            //resets dom as well
+            render(logicObj);
+
+            //adds one to questionNum
+            questionNum += 1;
+
+
+        } else {
+
+            //after all problems have been rendered, show summary with eventlistener for callback that resets everything and shows modal
+            //for now... does nothing
+            console.log('ran out of questions!')
         };
 
     };
 
-    //callback function for submit modal selections
+
+    //need to assign shownext to next/skip button via eventlistener
+
+
+    //callback function for submit modal selections;
+    //starts the problem set as well;
     function chooseSession() {
 
         let form = document.getElementById('menuform');
 
         const fd = new FormData(form);
-        const topics = fd.getAll('topic');
+
+        //returns string value if checked; returns null if not;
+        let g = fd.get('graded');
+        (g) ? (graded = true) : (graded = false);
+
+        //returns string value if defined; returns null if not;
+        let n = fd.get('numq');
+        (n) ? (numq = Number(n)) : (numq = 7);
+
+        //arrays of string values from the topics/concepts that are checked;
+        // const topics = fd.getAll('topic');
         const concepts = fd.getAll('concept');
 
-        //need to figure out organization before writing logic to shuffle the concepts array
-        //likely need map of {topic: [concept1, concept2, etc]};
-        //need to decide how to structure the calling of each problem-generate function
+        //helper function for use in randomizing array;
+        //takes array as arg;
+        //returns undefined; swap array elements in place;
+        function swapRandom(a) {
+
+            const innerSwap = Math.floor(Math.random() * (a.length - 1) + 1);
+            let outerSwap = innerSwap;
+
+            while (outerSwap === innerSwap) {
+                outerSwap = Math.floor(Math.random() * a.length);
+            };
+
+            let temp = a[innerSwap];
+            a[innerSwap] = a[outerSwap];
+            a[outerSwap] = temp;
+
+        };
+
+        //builds array of objs that hold user's topic/concept choices [{topic: topic, concept: concept}, {}, ...];
+        //---shuffles as it builds (free operation)... each time it adds an obj to the array after the first one, it swaps two objects
+        //---if number of user-requested questions exceeds number of concepts selected, random concepts (objs) are added to the array of objs; (done by grabbing random index in existing array, duplicating obj, and pushing it on end of array)
+        //---if number of user-requested questions in less than number concepts selected, all concepts are generated;
+
+        //populating and shuffling the array;
+        for (let c = 0; ((c < numq) || (c < concepts.length)); c++) {
+
+            if (concepts[c]) {
+                console.log(concepts[c]);
+                allQuestions.push((reverseMap.get(concepts[c])));
+                if (allQuestions.length > 1) swapRandom(allQuestions);
+            } else {
+                console.log(allQuestions.length);
+                const duplicate = { ...allQuestions[Math.floor(Math.random * allQuestions.length)] };
+                allQuestions.push(duplicate);
+                if (allQuestions.length > 2) swapRandom(allQuestions);
+            };
+
+        };
+
+        //closes the modal
+        closeModal();
+
+        //shownext to start the problem set;
+        showNext();
 
     };
 
@@ -127,7 +229,8 @@ const modallogic = (function m() {
     //functions for use outside iife
 
     return {
-        buildModal
+        buildModal,
+        allQuestions
 
     };
 
