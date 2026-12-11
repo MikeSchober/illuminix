@@ -1,0 +1,55 @@
+# Contributing to Illuminix
+
+One of my main goals in building Illuminix was to build a very simple web application that would allow for easy collaboration and constant growth. With that in mind, the logic behind the app is modularized and most of the rendering logic is abstracted away. 
+
+I am most interested in contributions that add logic for additional math concepts to the app. The app is structured such that only classes.js and logic.js need added logic to add additional concepts. Here is a brief overview of the structure of the app:
+
+| SCRIPT | TYPE | PURPOSE |
+| :--- | : --- | :--- |
+| classes.js | class definitions | define data structures for each math topic |
+| ui.js | object | holds objects that contain functions that build DOM elements for answer submit and extracting answer into specific data type |
+| logic.js | object | holds functions that return objects containing all data needed to render the problem |
+| render.js | function | takes object returned from logic and renders the problem and all associated functionality |
+| modal.js | IIFE | handles modal display and session logic |
+
+### To add new math concepts: 
+- all data structures that are needed for the new concept should be defined in classes.js using JavaScript class syntax
+- a function should be added to the object in logic.js (taking as args: topic (string) and graded (boolean)), returning an instance of the Challenge class (see definition in classes.js and overview below)
+  - a valid instance of the Challenge class contains all the data needed for the app to render and handle the defined concept(s)
+
+Here is a more in-depth overview of the properties in the Challenge class:
+
+| PROPERTY | TYPE | DEFAULT | DESCRIPTION |
+| :--- | : --- | :--- | :--- |
+| inst | function | REQUIRED | generates instructions for generated problem. returns DOM element (div) |
+| problem | DOM element | DOM element that that displays the problem to the user (div)  |
+| solution | object | a class instance containing the solution to the generated problem |
+| ui | object | reference to object in ui.js that contains function to build user answer UI and function to extract answer to specific data type |
+| checkans | function | function that checks user's answer for the generated problem. takes data returned from ui.extractAnswer and returns object in form: {correct: boolean , answer: class instance containing the user's submitted solution }  |
+| psblUndef | boolean | boolean as to whether or not solution psbly undefined |
+| graded | boolean | boolean as to whether or not the user selected graded experience |
+
+Please read the following guidelines before submitting any changes.
+
+## How to contribute
+To contribute changes, fork the repo, create a new branch based on the `main` branch, make your improvements, then open a PR to `main`.
+
+## Welcome changes
+- logic for additional math concepts
+- logic enhancements
+- bug fixes
+
+## Changes that are not likely to be accepted
+- changes to the core structure of the app (core structure meaning the app’s presentation, purpose, or fundamental design)
+- changes that add significant complexity to the app, its structure, and/or its logic
+- changes that would require collection of user data (things like user profile functionality, progress save, etc.)
+- changes to code format or white space, or that are otherwise only aesthetic in nature
+- changes that involve API calls to third-party APIs are not likely to be accepted due to the complexity involved in determining data processing and privacy implications for end users
+
+## Other requests
+Please test your changes before submitting your pull request and please write a clear PR description that describes what is being changed/improved and why. Also, please use proper grammar and spelling, and please try to use clear remarks in your code where needed.
+
+I’m really excited to share this and to hopefully collaborate with others in growing this app! If you have any feedback or questions, you can find my contact information on my portfolio site at www.mikeschober.dev
+
+**Thank you for reading and for your interest in contributing!**
+**-Mike**
