@@ -253,3 +253,41 @@ class Matrix {
 //end matrix
 ///////
 
+
+
+///////
+//TEMPLATE CLASS DEFINITION
+
+//RECOMMENDED: USE THE ENTRY CLASS THAT IS ALREADY DEFINED;
+
+//MATH OBJECT CLASS DEFINITION;
+class Mathclass {
+    constructor() {
+
+    };
+
+    ///////
+    //instance methods
+
+    //METHOD TO BUILD AND RETURN DOM ELEMENT TO DISPLAY EACH INSTANCE OF THE MATH OBJECT IN THE BROWSER
+    //ADDS COLOR CLASS TO EACH ENTRY AS IT BUILDS THE DOM OBJECT, IF DEFINED;
+    //RETURN DOM ELEMENT (div)
+    domPrint() {
+
+        //returns div that contains JavaScript-built HTML rendering of instance of the math object
+
+    };
+
+    //end instance methods
+    ///////
+
+    ///////
+    //class methods
+
+    //end class methods
+    ///////
+
+};
+
+//END TEMPLATE
+///////

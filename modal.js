@@ -5,7 +5,7 @@ const modallogic = (function m() {
     ///////
     //global vars
 
-    //for now.. global var to hold map that contains general problem type name and specific problems types (for diplay in menu on modal)
+    //for now.. global var to hold map that contains general problem type name and specific problem types (for diplay in menu on modal)
     //---maybe get these from the classes themselves later
     const allModules = new Map();
     allModules.set('matrix', ['matrix addition']);

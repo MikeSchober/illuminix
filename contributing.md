@@ -2,7 +2,9 @@
 
 One of my main goals in building Illuminix was to build a very simple web application that would allow for easy collaboration and constant growth. With that in mind, the logic behind the app is modularized and most of the rendering logic is abstracted away. 
 
-I am most interested in contributions that add logic for additional math concepts to the app. The app is structured such that only classes.js and logic.js need added logic to add additional concepts. Here is a brief overview of the structure of the app:
+I am most interested in contributions that add logic for additional math concepts to the app. The app is structured such that only classes.js and logic.js need added logic to add additional concepts.
+
+### Here is a brief overview of the structure of the app:
 
 | SCRIPT | TYPE | PURPOSE |
 | :--- | : --- | :--- |
@@ -12,12 +14,21 @@ I am most interested in contributions that add logic for additional math concept
 | render.js | function | takes object returned from logic and renders the problem and all associated functionality |
 | modal.js | IIFE | handles modal display and session logic |
 
-### To add new math concepts: 
-- all data structures that are needed for the new concept should be defined in classes.js using JavaScript class syntax
-- a function should be added to the object in logic.js (taking as args: topic (string) and graded (boolean)), returning an instance of the Challenge class (see definition in classes.js and overview below)
-  - a valid instance of the Challenge class contains all the data needed for the app to render and handle the defined concept(s)
 
-Here is a more in-depth overview of the properties in the Challenge class:
+## To add new math concepts: 
+- all data structures that are needed for the new concept should be defined in classes.js using JavaScript class syntax
+  - class definition for each math topic must include an instance method called domPrint() that builds and returns a DOM element to display each instance of the math object in the browser
+  - see template object definition in classes.js
+- a function should be added to the object in logic.js (taking as args: topic (string) and g (boolean)), returning an instance of the Challenge class (see definition in classes.js and overview below)
+  - a template function has been built in logic.js to provide an overview of the structure needed for this function
+  - a valid instance of the Challenge class contains all the data needed for the app to render and handle the defined concept(s)
+- included with your logic, please provide a topic name and a list of concept name strings for use as args in your logic function (see reverseMap in modal.js for structure)
+  - the topic name is just the general label for the math topic (matrix, etc.). this is not used in any logic
+  - the concept name strings are used as arg in your logic function to generate corresponding problem-type
+  - the both the topic name and the concept names will be used for user-selection in the modal
+
+
+### Here is a more in-depth overview of the properties in the Challenge class:
 
 | PROPERTY | TYPE | DEFAULT | DESCRIPTION |
 | :--- | : --- | :--- | :--- |
@@ -25,7 +36,7 @@ Here is a more in-depth overview of the properties in the Challenge class:
 | problem | DOM element | DOM element that that displays the problem to the user (div)  |
 | solution | object | a class instance containing the solution to the generated problem |
 | ui | object | reference to object in ui.js that contains function to build user answer UI and function to extract answer to specific data type |
-| checkans | function | function that checks user's answer for the generated problem. takes data returned from ui.extractAnswer and returns object in form: {correct: boolean , answer: class instance containing the user's submitted solution }  |
+| checkans | function | function that checks user's answer for the generated problem. takes data returned from ui.extractAnswer (see corresponding extractAnswer function for data type) and returns object in form: {correct: boolean , answer: class instance containing the user's submitted solution } |
 | psblUndef | boolean | boolean as to whether or not solution psbly undefined |
 | graded | boolean | boolean as to whether or not the user selected graded experience |
 

@@ -160,6 +160,62 @@ const illuminixlogic = {
     //next logic module goes here
 
 
+    //template logic function:
+    //args: topic (string), g (bool);
+    //returns instance of Challenge class; this is used to render and handle the problem;
+    templateFunction: function (topic, g = true) {
+
+        //logic to handle the g arg;
+        let graded = undefined;
+        (g !== true) ? (graded = false) : (graded = true);
+
+
+
+        //////////
+
+        //logic goes here...
+        //logic to generate the instance of the Challenge class that is returned to render the math problem;
+
+        //in general, the following logic is needed...
+
+        //FUNCTION TO GENERATE INSTRUCTIONS FOR GENERATED PROBLEM;
+        //ARG: topic (string)
+        //RETURNS: DOM object;
+
+
+        ///////
+        //FOR EACH CONCEPT INCLUDED IN THE TOPIC... (FOR EXAMPLE: MATRIX ADDITION, MATRIX MULTIPLICATION, ETC.)
+
+        //FUNCTION TO GENERATE A PROBLEM FOR EACH CONCEPT INCLUDED FOR DISPLAY IN THE DOM;
+        //RETURNS: DOM object;
+
+        //FUNCTION TO CHECK USER'S ANSWER FOR GENERATED PROBLEM;
+        //ARG: data type returned from ui.objectName.extractAnswer() (see corresponding extractAnswer function for data type)
+        //RETURNS: obj {correct: boolean (correct/incorrect), answer: class instance of topic-related class (for ex: matrix, etc.)} 
+
+        ///////
+
+
+        //////////
+
+
+        //returns instance of Challenge class that is used to render the problem;
+        //(placeholders/highlights below for properties... see the contributing document for more detail on the Challenge class);
+        return new Challenge(
+            //inst, ---function that generates instructions for generated problem. returns DOM element (div)
+            //problem, ---DOM element that that displays the problem to the user (div)
+            //solution, ---a class instance containing the solution to the generated problem
+            //ui, ---reference to object in ui.js that contains function to build user answer UI and function to extract user answer 
+            //checkans, ---function that checks user's answer for the generated problem (see contributing doc for more info)
+            //psblUndef, ---boolean as to whether or not solution psbly undefined
+            graded //boolean as to whether or not the user selected graded experience (passed-through from arg)
+        );
+
+
+    },
+
+
+
 
 
 
