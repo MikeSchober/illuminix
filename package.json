@@ -1,0 +1,28 @@
+{
+  "name": "illuminix",
+  "version": "1.0.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "description": "Simple client-side math application",
+  "homepage": "https://github.com/MikeSchober/tessera#readme",
+  "bugs": {
+    "url": "https://github.com/MikeSchober/tessera/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MikeSchober/tessera.git"
+  },
+  "license": "ISC",
+  "author": "Mike Schober",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  }
+}

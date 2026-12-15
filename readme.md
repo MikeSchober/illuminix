@@ -29,7 +29,7 @@ This app is written entirely in client-side JavaScript and it is hosted on a Nod
 This is version zero of the app and I hope to continue adding to it. One of my main goals in building Illuminix was to build a simple web application that would allow for easy collaboration and constant growth. For information about contributing, see the contributing guidelines here: [Contributing Guidelines](https://github.com/MikeSchober/illuminix/blob/main/contributing.md)
 
 ## Licensing
-The impressive-looking throwback font used throughout this website is a Google Font called "VT323". It was designed by Peter Hull, and its story is just as impressive as the font itself. It was designed based on the characters on the DEC VT320 text terminal and the Python programming language was used to keep the font as true to its origin as possible. Read more about this here: https://fonts.google.com/specimen/VT323/about
+The impressive-looking throwback font used throughout this website and in the logo is a Google Font called "VT323". It was designed by Peter Hull, and its story is just as impressive as the font itself. It was designed based on the characters on the DEC VT320 text terminal and the Python programming language was used to keep the font as true to its origin as possible. Read more about this here: https://fonts.google.com/specimen/VT323/about
 
 VT323 is licensed under the SIL Open Font License, Version 1.1. A copy of it can be found within the [fontlicense.md](https://github.com/MikeSchober/illuminix/blob/main/fontlicense.md) file in this repository and and also at: https://openfontlicense.org
 
