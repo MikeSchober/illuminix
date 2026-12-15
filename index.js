@@ -6,8 +6,7 @@ import helmet from 'helmet';
 
 const app = express();
 
-// const port = process.env.PORT || 5000;
-const port = 5000;
+const port = process.env.PORT || 5000;
 
 app.set('view engine', 'ejs');
 app.set('views', import.meta.dirname + '/views');
@@ -22,8 +21,25 @@ app.get('/', (req, res, next) => {
     res.render('index');
 });
 
+/*
+app.get('/privacy', rateLimit, (req, res) => {
+    res.render(`newprivacy`);
+});
+
+app.get('/terms', rateLimit, (req, res) => {
+    res.render(`newterms`);
+});
+*/
+
 app.listen(port, () => {
     console.log(`server started on port ${port}`);
 });
 
-//need to add error handling
+
+app.use((req, res, next) => {
+    res.status(404).render('notfound');
+});
+
+app.use((err, req, res, next) => {
+    res.status(500).render('error');
+});

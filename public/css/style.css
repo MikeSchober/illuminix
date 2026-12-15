@@ -312,6 +312,34 @@ input::-webkit-inner-spin-button {
     left: 58px;
 }
 
+/*error handling*/
+
+#error-h {
+    display: block;
+    text-align: center;
+    font-size: 4rem;
+    position: relative;
+    top: 80px;
+}
+
+#error-icon {
+    display: block;
+    margin: 10px auto;
+    width: 500px;
+}
+
+#link-back {
+    color: black;
+    font-size: 2rem;
+    width: 500px;
+    display: block;
+    margin: 10px auto;
+    text-align: center;
+}
+
+/*end error handling*/
+
+
 @media only screen and (max-width: 760px) {
 
     #logo-cont {
@@ -394,5 +422,24 @@ input::-webkit-inner-spin-button {
         position: relative;
         bottom: 40px;
     }
+
+    /*error handling*/
+
+    #error-h {
+        font-size: 3rem;
+        top: 60px;
+    }
+
+    #error-icon {
+        display: block;
+        margin: 10px auto;
+        width: 300px;
+    }
+
+    #link-back {
+        width: 280px;
+    }
+
+    /*end error handling*/
 
 }
