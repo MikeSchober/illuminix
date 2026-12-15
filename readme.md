@@ -1,7 +1,7 @@
 
 ## Illuminix
 
-![Illuminix logo image. Shows the word Illuminix in bright text over dark background.](./img/illuminixbkg.svg)
+![Illuminix logo image. Shows the word Illuminix in bright text over dark background.](./public/img/illuminixbkg.svg)
 
 This is a simple JavaScript application built to provide easy practice and demonstration of some of the most confusing or/and avoided concepts in math.
 
