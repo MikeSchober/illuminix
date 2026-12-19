@@ -5,13 +5,13 @@
     "node": "26.x"
   },
   "description": "Simple client-side math application",
-  "homepage": "https://github.com/MikeSchober/tessera#readme",
+  "homepage": "https://github.com/MikeSchober/illuminix#readme",
   "bugs": {
-    "url": "https://github.com/MikeSchober/tessera/issues"
+    "url": "https://github.com/MikeSchober/illuminix/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MikeSchober/tessera.git"
+    "url": "git+https://github.com/MikeSchober/illuminix"
   },
   "license": "ISC",
   "author": "Mike Schober",
