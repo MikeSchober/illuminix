@@ -59,7 +59,7 @@ const modallogic = (function m() {
 
             //obj that holds all data needed to render the problem
             //NEED TO ADD GRADED BOOL ONCE UI DONE...
-            const logicObj = illuminixlogic[moduleName](conceptName);
+            const logicObj = illuminixlogic[moduleName](conceptName, graded);
             console.log(logicObj);
 
             //render's the problem and assigns eventlisteners to handle the solution, etc.
@@ -98,6 +98,11 @@ const modallogic = (function m() {
     //starts the problem set as well;
     function chooseSession() {
 
+        const ed = document.getElementById('error-display');
+
+        ed.innerText = "";
+        ed.classList.add('hidden');
+
         let form = document.getElementById('menuform');
 
         const fd = new FormData(form);
@@ -110,9 +115,19 @@ const modallogic = (function m() {
         let n = fd.get('numq');
         (n) ? (numq = Number(n)) : (numq = 7);
 
-        //arrays of string values from the topics/concepts that are checked;
-        // const topics = fd.getAll('topic');
+        //array of string values from the concepts that are checked;
         const concepts = fd.getAll('concept');
+
+        //form validation for at least one checked concept and for valid number input
+        if ((!concepts.length) || (!Number(n))) {
+            console.log('error!');
+            if (!concepts.length) {
+                ed.innerText = "Please select one or more concept(s)";
+                ed.classList.remove('hidden');
+                document.getElementById('menulist').classList.add('error-style');
+            };
+            return;
+        };
 
         //helper function for use in randomizing array;
         //takes array as arg;
@@ -175,6 +190,10 @@ const modallogic = (function m() {
         modalLogo.src = './img/dark.svg'
         logoDiv.append(modalLogo);
 
+        const errorDiv = document.createElement('div');
+        errorDiv.id = 'error-display';
+        errorDiv.classList.add('hidden');
+
         const modalInst = document.createElement('div');
         modalInst.id = 'modal-inst';
         modalInst.innerText = 'Select math topic and/or specific concept(s):'
@@ -189,20 +208,31 @@ const modallogic = (function m() {
 
             const menuitem = document.createElement('li');
             menuitem.classList.add('menuitem');
-            menuitem.innerText = k;
+            menuitem.innerText = `${k} `;
 
-            const outerLabel = document.createElement('label');
-            outerLabel.classList.add('outer-label');
-            const outerCheckbox = document.createElement('input');
-            outerCheckbox.classList.add('item-check');
-            outerCheckbox.type = 'checkbox';
-            outerCheckbox.value = k;
-            outerCheckbox.name = 'topic';
-            outerLabel.append(outerCheckbox);
-            menuitem.append(outerLabel);
+            const toggleSpan = document.createElement('span');
+            toggleSpan.classList.add('ts');
+            toggleSpan.innerText = "[+]";
+
+            toggleSpan.addEventListener('click', (e) => {
+                (toggleSpan.innerText === "[+]") ? (toggleSpan.innerText = "[-]") : (toggleSpan.innerText = "[+]");
+                toggleSpan.parentElement.querySelector('.sublist').classList.toggle('hidden');
+            });
+
+            menuitem.append(toggleSpan);
+
+            // const outerLabel = document.createElement('label');
+            // outerLabel.classList.add('outer-label');
+            // const outerCheckbox = document.createElement('input');
+            // outerCheckbox.classList.add('item-check');
+            // outerCheckbox.type = 'checkbox';
+            // outerCheckbox.value = k;
+            // outerCheckbox.name = 'topic';
+            // outerLabel.append(outerCheckbox);
+            // menuitem.append(outerLabel);
 
             const subUL = document.createElement('ul');
-            subUL.classList.add('sublist');
+            subUL.classList.add('sublist', 'hidden');
 
             for (let s of v) {
                 const subitem = document.createElement('li');
@@ -227,13 +257,41 @@ const modallogic = (function m() {
 
         };
 
-        menuForm.append(menuList);
+        // menuForm.append(menuList);
+
+        const labelOne = document.createElement('label');
+        labelOne.id = 'numq-label';
+        const selectOne = document.createElement('select');
+        selectOne.id = "numq";
+        selectOne.name = "numq";
+        for (let i = 1; i < 11; i++) {
+            const opt = document.createElement('option');
+            opt.value = `${i}`;
+            opt.innerText = `${i}`;
+            selectOne.append(opt);
+        };
+        labelOne.innerText = "Number of questions:"
+        labelOne.append(selectOne);
+
+        const gradedLabel = document.createElement('label');
+        gradedLabel.id = 'graded-label';
+        gradedLabel.innerText = 'Graded:'
+        const gradedCheck = document.createElement('input');
+        gradedCheck.classList.add('graded-check');
+        gradedCheck.type = 'checkbox';
+        gradedCheck.value = 'true';
+        gradedCheck.name = 'graded';
+        gradedCheck.id = 'graded';
+        gradedLabel.append(gradedCheck);
+
+        menuForm.append(menuList, labelOne, gradedLabel);
+
 
         const modalSubmit = document.createElement('button');
         modalSubmit.id = 'session-submit';
         modalSubmit.innerText = 'Start session';
 
-        modalContent.append(logoDiv, modalInst, menuForm, modalSubmit);
+        modalContent.append(logoDiv, errorDiv, modalInst, menuForm, modalSubmit);
         modal.append(modalContent);
         document.querySelector('body').append(modal);
 

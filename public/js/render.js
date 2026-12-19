@@ -46,7 +46,17 @@ export function render(challengeObj) {
         sign.innerText = '=';
         sign.classList.add('sign');
 
-        solutionCard.append(sign, challengeObj.solution.domPrint());
+        const tsDiv = document.createElement('div');
+        tsDiv.id = 'ts-div';
+
+        const nextButton = document.createElement('button');
+        nextButton.innerText = "Next challenge!";
+        nextButton.id = "nextbtn";
+
+        tsDiv.classList.add('next-only');
+        tsDiv.append(nextButton);
+
+        solutionCard.append(sign, challengeObj.solution.domPrint(), tsDiv);
         solutionbox.append(solutionCard);
         clearDisplay(ansbox);
 
@@ -89,6 +99,9 @@ export function render(challengeObj) {
         const result = document.createElement('div');
         result.classList.add('result');
 
+        const tsDiv = document.createElement('div');
+        tsDiv.id = 'ts-div';
+
         if (c) {
             result.innerText = 'Correct!'
 
@@ -96,7 +109,10 @@ export function render(challengeObj) {
             nextButton.innerText = "Next challenge!";
             nextButton.id = "nextbtn";
 
-            solutionCard.append(result, nextButton);
+            tsDiv.classList.add('next-only');
+            tsDiv.append(nextButton);
+
+            solutionCard.append(result, tsDiv);
 
             //add next button
 
@@ -109,7 +125,13 @@ export function render(challengeObj) {
 
             tryagainButton.addEventListener('click', tryAgain);
 
-            solutionCard.append(result, tryagainButton);
+            const nextButton = document.createElement('button');
+            nextButton.innerText = "Skip to next";
+            nextButton.id = "nextbtn";
+
+            tsDiv.append(tryagainButton, nextButton);
+
+            solutionCard.append(result, tsDiv);
         };
 
         //displays answer if userEntry !== undefined;

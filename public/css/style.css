@@ -30,6 +30,10 @@ input::-webkit-inner-spin-button {
     color: red;
 }
 
+.hidden {
+    display: none;
+}
+
 /*end global*/
 
 #logo-cont {
@@ -158,12 +162,24 @@ input::-webkit-inner-spin-button {
     width: 300px;
 }
 
-#tryagainbtn,
-#nextbtn {
+#ts-div {
     position: absolute;
     bottom: 20px;
     height: 40px;
-    width: 200px;
+    width: 400px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+#ts-div.next-only {
+    justify-content: center;
+}
+
+#tryagainbtn,
+#nextbtn {
+    height: 40px;
+    width: 180px;
     font-size: 1.2rem;
 }
 
@@ -179,6 +195,8 @@ input::-webkit-inner-spin-button {
     align-items: center;
     top: 0px;
 }
+
+
 
 #inst-div {
     text-align: center;
@@ -245,6 +263,7 @@ input::-webkit-inner-spin-button {
 .result {
     position: relative;
     bottom: 10px;
+    left: 30px;
 }
 
 #modal {
@@ -263,7 +282,7 @@ input::-webkit-inner-spin-button {
 
 #modal-content {
     width: 300px;
-    min-height: 380px;
+    min-height: 430px;
     background-color: aliceblue;
     padding: 10px;
     position: relative;
@@ -282,6 +301,17 @@ input::-webkit-inner-spin-button {
     width: 500px;
 }
 
+#error-display {
+    position: absolute;
+    left: 10px;
+    top: 111px;
+    width: 300px;
+    text-align: center;
+    font-weight: 600;
+    color: red;
+    border: 1px solid red;
+    padding: 5px 0px;
+}
 
 #modal-inst {
     width: 250px;
@@ -296,9 +326,34 @@ input::-webkit-inner-spin-button {
     font-size: 1.2rem;
 }
 
+#menulist.error-style {
+    color: red;
+}
+
+.ts {
+    font-weight: 600;
+}
+
+.ts:hover {
+    cursor: pointer;
+}
+
 .sublist {
     list-style: none;
     /* font-size: 1.1rem; */
+}
+
+#numq-label,
+#graded-label {
+    display: block;
+    margin: 15px auto;
+    width: 250px;
+    text-align: center;
+    font-weight: 600;
+    position: relative;
+    top: 15px;
+    font-size: 1.1rem;
+
 }
 
 #session-submit {
@@ -387,12 +442,26 @@ input::-webkit-inner-spin-button {
     }
 
     #solution-card {
-        height: 400px;
+        height: 420px;
+    }
+
+    #solution-card .outer-matrix {
+        bottom: 50px;
     }
 
     #solution-card .sign {
         position: relative;
         bottom: 40px;
+    }
+
+    #ts-div {
+        bottom: 20px;
+        height: 90px;
+        width: 280px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
     }
 
     #inst-box {
@@ -420,7 +489,8 @@ input::-webkit-inner-spin-button {
     .result {
         margin: 15px auto;
         position: relative;
-        bottom: 40px;
+        bottom: 55px;
+        left: 0px;
     }
 
     /*error handling*/
