@@ -260,9 +260,12 @@ input::-webkit-inner-spin-button {
     margin: 4px;
 }
 
-.result {
+#result {
     position: relative;
     bottom: 10px;
+}
+
+#result .shift-right {
     left: 30px;
 }
 
@@ -486,7 +489,7 @@ input::-webkit-inner-spin-button {
         margin: 0px;
     }
 
-    .result {
+    #result {
         margin: 15px auto;
         position: relative;
         bottom: 55px;

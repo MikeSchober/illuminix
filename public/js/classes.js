@@ -40,7 +40,7 @@ export class Entry {
 
 //matrices
 export class Matrix {
-    constructor(rows = undefined, cols = undefined) {
+    constructor(maxDigits = 2, rows = undefined, cols = undefined) {
         this.rows = rows;
         this.cols = cols;
         this.grid = undefined;
@@ -48,7 +48,7 @@ export class Matrix {
 
         //if rows and cols defined, build random matrix of that size
         //if all args undefined or invalid set of args, build random-sized matrix
-        this.genRandom();
+        this.genRandom(maxDigits);
 
     };
 
@@ -59,8 +59,8 @@ export class Matrix {
     //methods for use in constructor
 
     //generates random matix within constructor
-    //max two-digit entries
-    genRandom() {
+    //takes as arg the max number of digits in each matrix entry;
+    genRandom(m) {
 
         if (!this.rows || !this.cols) {
             //random num 1 to 4
@@ -74,7 +74,7 @@ export class Matrix {
             for (let c = 0; c < this.cols; c++) {
 
                 //random num 0 to 99 (exclusive of 100)
-                let entry = new Entry(Math.floor(Math.random() * 100));
+                let entry = new Entry(Math.floor(Math.random() * (10 ** m)));
                 newRow.push(entry);
 
             };
@@ -242,8 +242,35 @@ export class Matrix {
 
     //subtMatrices
 
-    //multMatrices
+    //method for matrix multiplication
+    //takes matrix objs as args
+    //returns the product as a single matrix obj
+    static multMatrices(m1, m2) {
 
+        //validate that the operation can be done, or return undefined;
+        if (m1.cols !== m2.rows) return undefined;
+
+        const prodGrid = [];
+        for (let r = 0; r < m1.rows; r++) {
+            const prodRow = [];
+            for (let x = 0; x < m2.cols; x++) {
+
+                let rowcolProd = 0;
+                for (let e = 0; e < m1.cols; e++) {
+                    rowcolProd += ((m1.grid[r][e].value) * (m2.grid[e][x].value));
+                };
+                prodRow.push(rowcolProd);
+            }
+            prodGrid.push(prodRow);
+        };
+
+        console.log(`prodgrid: ${prodGrid}`);
+
+        const prodMatrix = new Matrix();
+        prodMatrix.gridToMatrix(prodGrid);
+        return prodMatrix;
+
+    };
 
     //end class methods
     ///////

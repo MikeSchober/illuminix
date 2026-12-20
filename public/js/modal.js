@@ -11,7 +11,7 @@ const modallogic = (function m() {
     //for now.. global var to hold map that contains general problem type name and specific problem types (for diplay in menu on modal)
     //---maybe get these from the classes themselves later
     const allModules = new Map();
-    allModules.set('matrix', ['matrix addition']);
+    allModules.set('matrix', ['addition', 'multiplication']);
 
     //reverse map for use in taking formdata entry and building objs with topic/concept;
     //keys are form names for the concepts, values are objs {topic: topic, concept: concept};
@@ -19,6 +19,9 @@ const modallogic = (function m() {
     reverseMap.set('matrix addition', {
         topic: 'matrix',
         concept: 'addition'
+    });
+    reverseMap.set('matrix multiplication', {
+        topic: 'matrix', concept: 'multiplication'
     });
 
     //var to hold graded boolean (bool);
@@ -244,7 +247,7 @@ const modallogic = (function m() {
                 const innerCheckbox = document.createElement('input');
                 innerCheckbox.classList.add('inner-checkbox');
                 innerCheckbox.type = 'checkbox';
-                innerCheckbox.value = s;
+                innerCheckbox.value = `${k} ${s}`;
                 innerCheckbox.name = 'concept';
                 innerLabel.append(innerCheckbox);
                 subitem.append(innerLabel);

@@ -46,10 +46,13 @@ export const illuminixlogic = {
         function genInst(t) {
 
             let inst = document.createElement('div');
+            inst.classList.add('inst');
 
             if (t === 'addition') {
                 inst.innerText = 'Add the following matrices:';
-                inst.classList.add('inst');
+
+            } else if (t === 'multiplication') {
+                inst.innerText = 'Multiply the following matrices:';
             };
 
             return inst;
@@ -67,8 +70,6 @@ export const illuminixlogic = {
         //returns dom obj to display;
         function generateMatrixAdd() {
 
-            // specificProblemType = 'matrixadd';
-
             mOne = new classDefitions.Matrix();
             mTwo = mOne.buildSameSize();
 
@@ -76,13 +77,9 @@ export const illuminixlogic = {
             sign.innerText = '+';
             sign.classList.add('sign');
 
-            // console.log(mOne.domPrint());
-
-            // instbox.append(inst);
             const returnedDiv = document.createElement('div');
             returnedDiv.id = 'chall-div';
             returnedDiv.append(mOne.domPrint(), sign, mTwo.domPrint());
-            // generateButtons(true, testSet, generalProblemType);
 
             return returnedDiv;
         };
@@ -95,16 +92,6 @@ export const illuminixlogic = {
             solution = classDefitions.Matrix.addMatrices(mOne, mTwo);
 
             if (solution !== undefined) {
-                // let f = document.getElementById('matrix-form');
-
-                // let a = [];
-                // for (let r of f.children) {
-                //     let row = [];
-                //     for (let i of r.querySelectorAll('.form-entry')) {
-                //         row.push(Number(i.value));
-                //     }
-                //     a.push(row);
-                // };
 
                 const userE = new classDefitions.Matrix();
                 userE.gridToMatrix(a);
@@ -134,12 +121,86 @@ export const illuminixlogic = {
 
 
         ///////
+        //functions specific to matrix mult
+
+        //function to generate matrix addition problem to display in dom;
+        //returns dom obj to display;
+        function generateMatrixMult() {
+
+            const rOne = Math.floor(Math.random() * 4) + 1;
+            const cOne = Math.floor(Math.random() * 4) + 1;
+
+            let rTwo;
+            const cTwo = Math.floor(Math.random() * 4) + 1
+            if ((cOne % 2) === 0) {
+                rTwo = cOne;
+            } else {
+                rTwo = Math.floor(Math.random() * 4) + 1;
+            };
+
+            mOne = new classDefitions.Matrix(1, rOne, cOne);
+            mTwo = new classDefitions.Matrix(1, rTwo, cTwo);
+
+            let sign = document.createElement('span');
+            sign.innerText = 'x';
+            sign.classList.add('sign');
+
+            const returnedDiv = document.createElement('div');
+            returnedDiv.id = 'chall-div';
+            returnedDiv.append(mOne.domPrint(), sign, mTwo.domPrint());
+
+            return returnedDiv;
+
+        };
+
+
+        //function that checks user's answer for mult problem
+        //takes matrix in form of nested array as arg;
+        //returns obj {correct: boolean (correct/incorrect), answer: Matrix obj} 
+        function checkMult(a) {
+
+            solution = classDefitions.Matrix.multMatrices(mOne, mTwo);
+
+            if (solution !== undefined) {
+
+                const userE = new classDefitions.Matrix();
+                userE.gridToMatrix(a);
+
+                console.log('userE:')
+                console.log(userE);
+
+                return {
+                    correct: classDefitions.Matrix.compareMatrices(solution, userE),
+                    answer: userE
+                };
+
+            } else {
+
+                //if solution is undefined and this function is run, the user is incorrect;
+                return {
+                    correct: false,
+                    answer: userE
+                };
+
+            };
+
+        };
+
+        //end functions specific to matrix mult
+        ///////
+
+
+        ///////
         //logic specific to each challenge type (add, etc)
 
         if (topic === 'addition') {
             generatedProblem = generateMatrixAdd();
             solution = classDefitions.Matrix.addMatrices(mOne, mTwo);
             checkans = checkAdd;
+        } else if (topic === 'multiplication') {
+            generatedProblem = generateMatrixMult();
+            solution = classDefitions.Matrix.multMatrices(mOne, mTwo);
+            checkans = checkMult;
         };
 
         //end logic specific to each challenge type (add, etc)

@@ -97,7 +97,7 @@ export function render(challengeObj) {
         solutionCard.id = 'solution-card';
 
         const result = document.createElement('div');
-        result.classList.add('result');
+        result.id = 'result';
 
         const tsDiv = document.createElement('div');
         tsDiv.id = 'ts-div';
@@ -135,7 +135,10 @@ export function render(challengeObj) {
         };
 
         //displays answer if userEntry !== undefined;
-        if ((displayAnswer) && (a)) solutionCard.append(a.domPrint());
+        if ((displayAnswer) && (a)) {
+            solutionCard.append(a.domPrint());
+            result.classList.add('shift-right');
+        };
 
         solutionbox.append(solutionCard);
         clearDisplay(ansbox);
