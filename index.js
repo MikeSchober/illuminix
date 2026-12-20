@@ -21,15 +21,15 @@ app.get('/', (req, res, next) => {
     res.render('index');
 });
 
-/*
-app.get('/privacy', rateLimit, (req, res) => {
-    res.render(`newprivacy`);
+
+app.get('/privacy', (req, res) => {
+    res.render(`privacy`);
 });
 
-app.get('/terms', rateLimit, (req, res) => {
-    res.render(`newterms`);
+app.get('/terms', (req, res) => {
+    res.render(`terms`);
 });
-*/
+
 
 app.listen(port, () => {
     console.log(`server started on port ${port}`);
