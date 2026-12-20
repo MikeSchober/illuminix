@@ -265,7 +265,7 @@ input::-webkit-inner-spin-button {
     bottom: 10px;
 }
 
-#result .shift-right {
+#result.shift-right {
     left: 30px;
 }
 

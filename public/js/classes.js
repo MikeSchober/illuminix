@@ -41,6 +41,7 @@ export class Entry {
 //matrices
 export class Matrix {
     constructor(maxDigits = 2, rows = undefined, cols = undefined) {
+        this.maxDigits = maxDigits;
         this.rows = rows;
         this.cols = cols;
         this.grid = undefined;
@@ -48,7 +49,7 @@ export class Matrix {
 
         //if rows and cols defined, build random matrix of that size
         //if all args undefined or invalid set of args, build random-sized matrix
-        this.genRandom(maxDigits);
+        this.genRandom();
 
     };
 
@@ -59,8 +60,7 @@ export class Matrix {
     //methods for use in constructor
 
     //generates random matix within constructor
-    //takes as arg the max number of digits in each matrix entry;
-    genRandom(m) {
+    genRandom() {
 
         if (!this.rows || !this.cols) {
             //random num 1 to 4
@@ -74,7 +74,7 @@ export class Matrix {
             for (let c = 0; c < this.cols; c++) {
 
                 //random num 0 to 99 (exclusive of 100)
-                let entry = new Entry(Math.floor(Math.random() * (10 ** m)));
+                let entry = new Entry(Math.floor(Math.random() * (10 ** this.maxDigits)));
                 newRow.push(entry);
 
             };
@@ -161,7 +161,7 @@ export class Matrix {
     //method to build a random matrix of same size as this matrix
     buildSameSize() {
 
-        return new Matrix(this.rows, this.cols);
+        return new Matrix(this.maxDigits, this.rows, this.cols);
 
     };
 

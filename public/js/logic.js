@@ -91,13 +91,14 @@ export const illuminixlogic = {
 
             solution = classDefitions.Matrix.addMatrices(mOne, mTwo);
 
+            const userE = new classDefitions.Matrix();
+            userE.gridToMatrix(a);
+
+            console.log('userE:')
+            console.log(userE);
+
+
             if (solution !== undefined) {
-
-                const userE = new classDefitions.Matrix();
-                userE.gridToMatrix(a);
-
-                console.log('userE:')
-                console.log(userE);
 
                 return {
                     correct: classDefitions.Matrix.compareMatrices(solution, userE),
@@ -161,13 +162,14 @@ export const illuminixlogic = {
 
             solution = classDefitions.Matrix.multMatrices(mOne, mTwo);
 
+            const userE = new classDefitions.Matrix();
+            userE.gridToMatrix(a);
+
+            console.log('userE:')
+            console.log(userE);
+
+
             if (solution !== undefined) {
-
-                const userE = new classDefitions.Matrix();
-                userE.gridToMatrix(a);
-
-                console.log('userE:')
-                console.log(userE);
 
                 return {
                     correct: classDefitions.Matrix.compareMatrices(solution, userE),
