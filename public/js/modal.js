@@ -293,13 +293,25 @@ const modallogic = (function m() {
         const modalSubmit = document.createElement('button');
         modalSubmit.id = 'session-submit';
         modalSubmit.innerText = 'Start session';
+        modalSubmit.addEventListener('click', chooseSession);
 
-        modalContent.append(logoDiv, errorDiv, modalInst, menuForm, modalSubmit);
+        const termsLink = document.createElement('a');
+        termsLink.href = "/terms";
+        termsLink.target = "_blank";
+        termsLink.id = 'terms-link';
+        termsLink.innerText = "Terms and Conditions";
+
+        const privLink = document.createElement('a');
+        privLink.href = "/privacy";
+        privLink.target = "_blank";
+        privLink.id = 'priv-link';
+        privLink.innerText = "Privacy Policy";
+
+        modalContent.append(logoDiv, errorDiv, modalInst, menuForm, modalSubmit, termsLink, privLink);
         modal.append(modalContent);
         document.querySelector('body').append(modal);
 
-        // modal.addEventListener('click', closeModal)
-        document.getElementById('session-submit').addEventListener('click', chooseSession);
+        // document.getElementById('session-submit').addEventListener('click', chooseSession);
 
     };
 

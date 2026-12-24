@@ -1,4 +1,15 @@
-/*global*/
+/*DESKTOP-FIRST STYLING*/
+
+/*STRUCTURE OF CSS (SAME STRUCTURE FROM START OF DOC AND IN MEDIA QUERY)...*/
+/*GLOBAL*/
+/*STRUCTURAL*/
+/*UI*/
+/*ERROR HANDLING*/
+/*TERMS AND PRIVACY*/
+/*CONCEPT-SPECIFIC*/
+
+
+/*GLOBAL*/
 
 @font-face {
     font-family: "VT323", monospace;
@@ -34,7 +45,12 @@ input::-webkit-inner-spin-button {
     display: none;
 }
 
-/*end global*/
+/*END GLOBAL*/
+
+
+/*STRUCTURAL*/
+
+/*logo*/
 
 #logo-cont {
     height: 120px;
@@ -45,6 +61,11 @@ input::-webkit-inner-spin-button {
     margin: 10px auto;
     display: block;
 }
+
+/*end logo*/
+
+
+/*presentation structure*/
 
 #ops-box,
 #inst-box,
@@ -71,80 +92,6 @@ input::-webkit-inner-spin-button {
     font-size: 1.3rem;
 }
 
-#chall-div {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-}
-
-.outer-matrix {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    bottom: 15px;
-    height: 140px;
-    width: 370px;
-}
-
-#solution-card .outer-matrix {
-    bottom: 25px;
-}
-
-.matrix {
-
-    display: inline-block;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    position: relative;
-    top: 16px;
-}
-
-.matrix span {
-    margin: 20px 10px;
-}
-
-.sign {
-    font-weight: 900;
-    font-size: 3rem;
-    /* position: relative;
-    top: 13px; */
-}
-
-#solution-card .sign {
-    position: relative;
-    bottom: 10px;
-}
-
-.sb {
-    font-size: 10rem;
-    position: relative;
-    /* bottom: 11px; */
-    /* left: 12px;
-    left: 15px; */
-    left: 35px;
-}
-
-.eb {
-    font-size: 10rem;
-    position: relative;
-    /* bottom: 11px; */
-    /* right: 15px; */
-    right: 35px;
-}
-
-#ops-box .sb {
-    left: 15px;
-}
-
-#ops-box .eb {
-    right: 15px
-}
-
 #ans-div {
     position: relative;
     top: 100px;
@@ -161,6 +108,11 @@ input::-webkit-inner-spin-button {
     display: block;
     width: 300px;
 }
+
+/*end presentation structure*/
+
+
+/*solution-specific*/
 
 #ts-div {
     position: absolute;
@@ -183,83 +135,6 @@ input::-webkit-inner-spin-button {
     font-size: 1.2rem;
 }
 
-#submitbtn {
-    margin: 0px;
-    width: 240px;
-}
-
-#form-content {
-    height: 500px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    top: 0px;
-}
-
-
-
-#inst-div {
-    text-align: center;
-    font-size: 1.2rem;
-    width: 680px;
-    /* position: relative;
-    bottom: 30px; */
-}
-
-/* #row-col {
-    position: relative;
-    bottom: 15px;
-} */
-
-#form-content label {
-    display: inline-block;
-    margin: 20px;
-    text-align: center;
-    width: 100px;
-    font-size: 1.2rem;
-}
-
-#form-content select {
-    width: 60px;
-    font-size: 1.3rem;
-    text-align: center;
-}
-
-#form-div {
-    width: 600px;
-    margin: 10px auto;
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: center;
-}
-
-.form-sb {
-    font-size: 10rem;
-    position: relative;
-    z-index: 1;
-    left: 9px;
-    bottom: 20px;
-}
-
-.form-eb {
-    font-size: 10rem;
-    position: relative;
-    z-index: 1;
-    right: 9px;
-    bottom: 20px;
-}
-
-
-.form-entry {
-    width: 32px;
-    height: 32px;
-    font-size: 1.2rem;
-    text-align: center;
-    border: 1px solid black;
-    margin: 4px;
-}
-
 #result {
     position: relative;
     bottom: 10px;
@@ -268,6 +143,11 @@ input::-webkit-inner-spin-button {
 #result.shift-right {
     left: 30px;
 }
+
+/*end solution-specific*/
+
+
+/*modal*/
 
 #modal {
     background-color: #000000bd;
@@ -343,7 +223,6 @@ input::-webkit-inner-spin-button {
 
 .sublist {
     list-style: none;
-    /* font-size: 1.1rem; */
 }
 
 #numq-label,
@@ -364,13 +243,108 @@ input::-webkit-inner-spin-button {
     width: 200px;
     font-size: 1.2rem;
     display: block;
-    margin: 10px auto;
-    position: absolute;
-    bottom: 0px;
-    left: 58px;
+    margin: 20px auto;
+    position: relative;
+    bottom: -5px;
 }
 
-/*error handling*/
+
+#terms-link,
+#priv-link {
+    display: block;
+    width: 200px;
+    text-align: center;
+    color: black;
+    margin: 30px auto 0px auto;
+}
+
+#priv-link {
+    margin: 10px auto;
+}
+
+/*end modal*/
+
+/*END STRUCTURAL*/
+
+
+/*UI-SPECIFIC*/
+
+/*matrix ui*/
+
+#inst-div {
+    text-align: center;
+    font-size: 1.2rem;
+    width: 680px;
+}
+
+#submitbtn {
+    margin: 0px;
+    width: 240px;
+}
+
+#form-content {
+    height: 500px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    top: 0px;
+}
+
+#form-content label {
+    display: inline-block;
+    margin: 20px;
+    text-align: center;
+    width: 100px;
+    font-size: 1.2rem;
+}
+
+#form-content select {
+    width: 60px;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+#form-div {
+    width: 600px;
+    margin: 10px auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-sb {
+    font-size: 10rem;
+    position: relative;
+    z-index: 1;
+    left: 9px;
+    bottom: 20px;
+}
+
+.form-eb {
+    font-size: 10rem;
+    position: relative;
+    z-index: 1;
+    right: 9px;
+    bottom: 20px;
+}
+
+
+.form-entry {
+    width: 32px;
+    height: 32px;
+    font-size: 1.2rem;
+    text-align: center;
+    border: 1px solid black;
+    margin: 4px;
+}
+
+/*end matrix ui*/
+
+/*UI-SPECIFIC*/
+
+
+/*ERROR HANDLING*/
 
 #error-h {
     display: block;
@@ -395,10 +369,129 @@ input::-webkit-inner-spin-button {
     text-align: center;
 }
 
-/*end error handling*/
+/*END ERROR HANDLING*/
+
+
+/*TERMS AND PRIVACY*/
+
+#terms,
+#privacy {
+    width: 80%;
+    margin: 50px auto;
+    color: lightgray;
+}
+
+#privacy img {
+    width: 80%;
+    display: block;
+    margin: 10px auto;
+}
+
+/*END TERMS AND PRIVACY*/
+
+
+/*BEGINNING CONCEPT-SPECIFIC*/
+
+/*matrix*/
+
+.outer-matrix {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    bottom: 15px;
+    height: 140px;
+    width: 370px;
+}
+
+#solution-card .outer-matrix {
+    bottom: 25px;
+}
+
+.matrix {
+    display: inline-block;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    position: relative;
+    top: 16px;
+}
+
+.matrix span {
+    margin: 20px 10px;
+}
+
+#chall-div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+
+#chall-div .sign {
+    font-weight: 900;
+    font-size: 3rem;
+}
+
+#solution-card .sign {
+    position: relative;
+    bottom: 10px;
+}
+
+.sb {
+    font-size: 10rem;
+    position: relative;
+    left: 35px;
+}
+
+.eb {
+    font-size: 10rem;
+    position: relative;
+    right: 35px;
+}
+
+#ops-box .sb {
+    left: 15px;
+}
+
+#ops-box .eb {
+    right: 15px
+}
+
+/*end matrix*/
+
+
+/*styling for next concept goes here...*/
+
+
+/*END CONCEPT-SPECIFIC*/
+
 
 
 @media only screen and (max-width: 760px) {
+
+    /*DESKTOP-FIRST STYLING*/
+
+    /*STRUCTURE OF CSS (SAME STRUCTURE FROM START OF DOC AND IN MEDIA QUERY)...*/
+    /*GLOBAL*/
+    /*STRUCTURAL*/
+    /*UI*/
+    /*ERROR HANDLING*/
+    /*TERMS AND PRIVACY*/
+    /*CONCEPT-SPECIFIC*/
+
+
+    /*GLOBAL*/
+
+    /*END GLOBAL*/
+
+
+    /*STRUCTURAL*/
+
+    /*logo*/
 
     #logo-cont {
         width: 300px;
@@ -413,6 +506,10 @@ input::-webkit-inner-spin-button {
     #logo-img {
         width: 500px;
     }
+
+    /*end logo*/
+
+    /*presentation structure*/
 
     #ops-box,
     #inst-box,
@@ -430,11 +527,53 @@ input::-webkit-inner-spin-button {
         align-items: center;
     }
 
-    #chall-div {
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        display: flex;
+    #inst-box {
+        height: 80px;
+        text-align: center;
+        font-size: 1.3rem;
+    }
+
+    #ans-div {
+        top: -22px;
+        margin-bottom: 15px;
+    }
+
+    #solution-card {
+        height: 420px;
+    }
+
+    /*end presentation structure*/
+
+
+    /*solution-specific*/
+
+    #solution-card .sign {
+        position: relative;
+        bottom: 40px;
+    }
+
+    #result {
+        margin: 15px auto;
+        position: relative;
+        bottom: 55px;
+        left: 0px;
+    }
+
+    /*end solution-specific*/
+
+    /*modal*/
+
+    /*end modal*/
+
+    /*END STRUCTURAL*/
+
+
+    /*UI-SPECIFIC*/
+
+    /*matrix ui*/
+
+    #inst-div {
+        width: 225px;
     }
 
     #form-content {
@@ -442,19 +581,6 @@ input::-webkit-inner-spin-button {
         height: 500px;
         top: 0px;
         /* top: -7px; */
-    }
-
-    #solution-card {
-        height: 420px;
-    }
-
-    #solution-card .outer-matrix {
-        bottom: 50px;
-    }
-
-    #solution-card .sign {
-        position: relative;
-        bottom: 40px;
     }
 
     #ts-div {
@@ -467,36 +593,17 @@ input::-webkit-inner-spin-button {
         align-items: center;
     }
 
-    #inst-box {
-        height: 80px;
-        text-align: center;
-        font-size: 1.3rem;
-    }
-
-    #ans-div {
-        /* top: 15px; */
-        /* top: 0px; */
-        top: -22px;
-        margin-bottom: 15px;
-    }
-
-    #inst-div {
-        width: 225px;
-    }
-
     #form-div {
         width: 370px;
         margin: 0px;
     }
 
-    #result {
-        margin: 15px auto;
-        position: relative;
-        bottom: 55px;
-        left: 0px;
-    }
+    /*end matrix ui*/
 
-    /*error handling*/
+    /*END UI-SPECIFIC*/
+
+
+    /*ERROR HANDLING*/
 
     #error-h {
         font-size: 3rem;
@@ -513,6 +620,47 @@ input::-webkit-inner-spin-button {
         width: 280px;
     }
 
-    /*end error handling*/
+    /*END ERROR HANDLING*/
+
+
+    /*TERMS AND PRIVACY*/
+
+    #privacy {
+        width: 300px;
+        font-size: 1.5rem;
+        position: relative;
+        left: 20px;
+    }
+
+    #privacy img {
+        width: auto;
+    }
+
+    /*END TERMS AND PRIVACY*/
+
+
+    /*BEGINNING CONCEPT-SPECIFIC*/
+
+    /*matrix*/
+
+    #solution-card .outer-matrix {
+        bottom: 50px;
+    }
+
+    #chall-div {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+
+
+    /*end matrix*/
+
+
+    /*styling for next concept goes here...*/
+
+
+    /*END CONCEPT-SPECIFIC*/
 
 }

@@ -33,12 +33,15 @@ I am most interested in contributions that add logic for additional math concept
 | PROPERTY | TYPE | DEFAULT | DESCRIPTION |
 | --- | --- | --- | --- |
 | inst | function | REQUIRED | generates instructions for generated problem. returns DOM element (div) |
-| problem | DOM element | REQUIRED | DOM element that that displays the problem to the user (div)  |
+| problem | DOM element | REQUIRED | DOM element that that displays the problem to the user (should be a DIV element. displayed in #ops-box div)  |
 | solution | object | REQUIRED | a class instance containing the solution to the generated problem |
 | ui | object | REQUIRED | reference to object in ui.js that contains function to build user answer UI and function to extract answer to specific data type |
 | checkans | function | REQUIRED | function that checks user's answer for the generated problem. takes data returned from ui.extractAnswer (see corresponding extractAnswer function for data type) and returns object in form: {correct: boolean , answer: class instance containing the user's submitted solution } |
 | psblUndef | boolean | true | boolean as to whether or not solution psbly undefined |
 | graded | boolean | true | boolean as to whether or not the user selected graded experience |
+
+### About styling
+See the beginning of the stylesheet for an overview of its structure. The only styling that should be needed for the addition of new math concepts is that which handles the display of the DOM element that is contained in the "problem" property of each instance of the Challenge class. See the overview of the Challenge class above. Remember, the domPrint() method is a required method for each topic class that is defined, so this styling will handle the rendering of any topic element as well (for example, this styling handles the display of any matrix element printed to the DOM via Matrix.domPrint(), as well as the display of a given problem). Any added CSS should be added to the end of the CONCEPT-SPECIFIC sections of the CSS document. Please use the cascade to add responsive styling, and please add comments as appropriate and keep your CSS organized within the CONCEPT-SPECIFIC section. If you need to make changes to other parts of the CSS doc, please add comments as to why this is needed.
 
 Please read the following guidelines before submitting any changes.
 
@@ -56,6 +59,9 @@ To contribute changes, fork the repo, create a new branch based on the `main` br
 - changes that would require collection of user data (things like user profile functionality, progress save, etc.)
 - changes to code format or white space, or that are otherwise only aesthetic in nature
 - changes that involve API calls to third-party APIs are not likely to be accepted due to the complexity involved in determining data processing and privacy implications for end users
+
+## Changes that WILL NOT be accepted
+- changes that include AI-generated code. Do not submit AI-generated code
 
 ## Licensing
 All contributions to Illuminix are licensed under the MIT license. By contributing, you agree to license your contribution under this license.
