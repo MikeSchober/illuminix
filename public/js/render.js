@@ -56,7 +56,20 @@ export function render(challengeObj) {
         tsDiv.classList.add('next-only');
         tsDiv.append(nextButton);
 
-        solutionCard.append(sign, challengeObj.solution.domPrint(), tsDiv);
+        //handles undefined solutions
+        if (challengeObj.solution) {
+            solutionCard.append(sign, challengeObj.solution.domPrint(), tsDiv);
+
+        } else {
+
+            const solUndef = document.createElement('div');
+            solUndef.innerText = 'Solution undefined';
+            solUndef.id = 'solution-undef';
+
+            solutionCard.append(sign, solUndef, tsDiv);
+
+        };
+
         solutionbox.append(solutionCard);
         clearDisplay(ansbox);
 
@@ -137,7 +150,7 @@ export function render(challengeObj) {
         //displays answer if userEntry !== undefined;
         if ((displayAnswer) && (a)) {
             solutionCard.append(a.domPrint());
-            result.classList.add('shift-right');
+            // result.classList.add('shift-right');
         };
 
         solutionbox.append(solutionCard);
@@ -172,7 +185,8 @@ export function render(challengeObj) {
         clearDisplay(solutionbox);
         clearDisplay(ansbox);
 
-        inputAnswer();
+        // inputAnswer();
+        generateButtons(challengeObj.psblUndef, challengeObj.graded);
 
     };
 

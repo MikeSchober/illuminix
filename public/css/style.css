@@ -114,6 +114,22 @@ input::-webkit-inner-spin-button {
 
 /*solution-specific*/
 
+#result {
+    position: relative;
+    bottom: 10px;
+}
+
+#result.shift-right {
+    left: 30px;
+}
+
+#solution-undef {
+    position: relative;
+    left: 20px;
+    bottom: 10px;
+    font-weight: 600;
+}
+
 #ts-div {
     position: absolute;
     bottom: 20px;
@@ -133,15 +149,6 @@ input::-webkit-inner-spin-button {
     height: 40px;
     width: 180px;
     font-size: 1.2rem;
-}
-
-#result {
-    position: relative;
-    bottom: 10px;
-}
-
-#result.shift-right {
-    left: 30px;
 }
 
 /*end solution-specific*/
@@ -547,16 +554,22 @@ input::-webkit-inner-spin-button {
 
     /*solution-specific*/
 
-    #solution-card .sign {
-        position: relative;
-        bottom: 40px;
-    }
-
     #result {
         margin: 15px auto;
         position: relative;
         bottom: 55px;
         left: 0px;
+    }
+
+    #solution-card .sign {
+        position: relative;
+        bottom: 40px;
+    }
+
+    #solution-undef {
+        position: relative;
+        left: 0px;
+        text-align: center;
     }
 
     /*end solution-specific*/
